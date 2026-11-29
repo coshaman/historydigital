@@ -146,6 +146,15 @@ export function main01PrintworkStage(state) {
     title: stage.title,
     prompt: stage.prompt,
     choices: stage.choices.map(([id, label, detail, valid]) => ({ id, label, detail, valid, reactionKo: reactions[id] ?? '' })),
+    ...(state.step === 1 ? { proofComparison: {
+      model: almanacTitle, proof: 'Семейство Тальникова', located: Boolean(state.proofIssueLocated),
+      feedbackKo: state.proofMarkFeedback ?? '',
+      options: [
+        { id: 'ENDING', labelKo: 'Тальникова의 끝을 Тальниковых로 고친다' },
+        { id: 'FIRST_WORD', labelKo: 'Семейство를 Семейства로 고친다' },
+        { id: 'CAPITAL', labelKo: '첫 글자 С를 소문자 с로 고친다' },
+      ],
+    } } : {}),
     ...(state.step === 0 ? { typeSetter: {
       composition: [...(state.composition ?? [])],
       targetLength: [...almanacTitle].length,
@@ -159,7 +168,7 @@ export function main01PrintworkStage(state) {
 function choiceEffects(state, id) {
   const effects = { items: [], money: [], relationships: [], moves: [], riskDelta: 0, wasteDelta: 0 };
   if (id === 'V47_PRINT_CHECK_PROOF') {
-    state.proofChecked = true; state.workMinutes += 20; state.inventory.dryPaper -= 1; state.inventory.ink -= 1;
+    state.proofChecked = true; state.workMinutes += state.proofIssueLocated ? 15 : 20; state.inventory.dryPaper -= 1; state.inventory.ink -= 1;
     effects.items.push({ hostId: 'editor_sofia', itemKo: '대조한 연감 교정쇄' });
   }
   if (id === 'V47_PRINT_RUSH_PROOF') {
@@ -196,6 +205,17 @@ function choiceEffects(state, id) {
 
 export function resolveMain01Printwork(previousState, actionId) {
   const state = structuredClone(previousState ?? createMain01PrintworkState());
+  if (state.step === 1 && actionId.startsWith('V47_PRINT_MARK:')) {
+    const mark = actionId.slice('V47_PRINT_MARK:'.length);
+    if (!['ENDING', 'FIRST_WORD', 'CAPITAL'].includes(mark) || state.proofIssueLocated)
+      return { accepted: false, state, reason: 'choice_unavailable' };
+    state.proofIssueLocated = mark === 'ENDING';
+    if (!state.proofIssueLocated) state.workMinutes += 2;
+    state.proofMarkFeedback = state.proofIssueLocated
+      ? '예카테리나 · 맞아. 성 끝이 달라졌구나. 거기 표시해 둬. 다시 찍을 때 그 줄부터 보자. 재교정 15분.'
+      : '예카테리나 · 그곳은 견본과 같아. 두 번째 낱말의 끝을 다시 봐. 2분이 지났다.';
+    return { accepted: true, state, effects: { items: [], money: [], relationships: [], moves: [], riskDelta: 0, wasteDelta: 0 } };
+  }
   if (state.step === 0 && actionId.startsWith('V47_PRINT_TYPE_TILE:')) {
     const tileId = actionId.slice('V47_PRINT_TYPE_TILE:'.length);
     const tile = typeTiles.find(row => row.id === tileId);

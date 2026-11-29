@@ -30,6 +30,12 @@
 .type-setter-model strong{color:#30251b;font:clamp(17px,2vw,22px)/1.35 Georgia,serif;letter-spacing:.02em;overflow-wrap:anywhere}
 .type-setter-caption{font:11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#715536}
 .printwork-stock{padding:6px 8px;margin:6px 0 10px;border-block:1px solid #a98e62;color:#574028;font:12px/1.5 'Noto Serif KR',serif}
+.proof-comparison{flex-basis:100%;padding:10px;background:#eadcba;color:#30251b;border:1px solid #9b774e}
+.proof-comparison p{color:#30251b;font-size:13px;margin:0 0 6px;line-height:1.4}
+.proof-comparison p:has(strong){display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.proof-comparison strong{font:20px/1.3 Georgia,serif}
+.proof-comparison p>span{font-size:12px;min-width:70px;color:#765738}
+.actions .proof-comparison button{display:inline-block;margin:3px 5px 0 0;font-size:12px;max-width:100%}
 .type-setter-rack{padding:8px;background:#3b2b20;box-shadow:inset 0 3px 7px #130d09;border:2px solid #725333}
 .actions .type-setter-rack .type-tile{background:linear-gradient(#e5dfcc,#b5b09e 75%,#827b69);border-color:#ddd3b8 #625b4b #514939 #b6ac91;color:#28261f;box-shadow:0 3px 0 #1b1711,inset 1px 1px #f6edd6;text-shadow:0 1px #eee7d6;transform:translateY(-1px)}
 .actions .type-setter-rack .type-tile:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #655e4c}
@@ -90,6 +96,18 @@ body.learning-active{overflow:hidden}body.learning-active .game-shell{visibility
 .mission-tracker .mission-secondary{margin:0;color:#ddceb0}
 .mission-tracker #mission-progress{font:11px/1.4 'IBM Plex Mono',monospace;color:#cfaa70}
 .mission-tracker #mission-method{white-space:pre-line;padding-left:9px;border-left:2px solid #8a6b43;line-height:1.55}
+.mission-action-details summary{cursor:pointer;color:#d5b579;font-size:13px;padding:5px 0}
+.mission-action-details[hidden]{display:none}
+.mission-action-details .mission-quest-next{white-space:pre-line}
+.has-focused-story .mission-tracker .v47-story-tabs{display:none}
+@media(min-width:761px){
+  .mission-tracker{gap:3px;padding:8px 10px}
+  .mission-tracker h2{font-size:17px}
+  .mission-tracker p{font-size:14px;line-height:1.4}
+  .mission-tracker #mission-method{line-height:1.4}
+  .mission-controls{position:sticky;bottom:0;background:#30241b;padding-top:4px;z-index:2}
+  .mission-controls button{min-height:36px;padding:5px 10px}
+}
 .mission-quest-next{white-space:pre-line;margin:2px 0 0;padding:8px 10px;border:1px solid #80633e;background:#241c17;color:#fff0cc;font-size:14px;line-height:1.45}
 .mission-quest-next[hidden]{display:none!important}
 .mission-discussion-button{display:block;width:100%;margin:6px 0;padding:9px 11px;border:1px solid #bd9557;background:#4a3523;color:#fff0cc;text-align:left;font:14px/1.5 'Noto Serif KR',serif;overflow-wrap:anywhere;cursor:pointer}

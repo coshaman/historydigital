@@ -3,6 +3,24 @@ import { test } from 'node:test';
 
 const printwork = await import('../rpg/engine/v47-printwork.mjs');
 
+test('locating the proof error rewards comparison while rushing remains a separate choice', () => {
+  const initial = printwork.resolveMain01Printwork(printwork.createMain01PrintworkState(), 'V47_PRINT_TITLE_TALNIKOVY').state;
+  const comparison = printwork.main01PrintworkStage(initial).proofComparison;
+  assert.notEqual(comparison.model, comparison.proof);
+  const wrong = printwork.resolveMain01Printwork(initial, 'V47_PRINT_MARK:FIRST_WORD');
+  assert.equal(wrong.state.proofIssueLocated, false);
+  assert.equal(wrong.state.workMinutes, 2);
+  const found = printwork.resolveMain01Printwork(initial, 'V47_PRINT_MARK:ENDING').state;
+  const careful = printwork.resolveMain01Printwork(found, 'V47_PRINT_CHECK_PROOF').state;
+  const unmarked = printwork.resolveMain01Printwork(initial, 'V47_PRINT_CHECK_PROOF').state;
+  const rush = printwork.resolveMain01Printwork(found, 'V47_PRINT_RUSH_PROOF').state;
+  assert.equal(careful.workMinutes, unmarked.workMinutes - 5);
+  assert.equal(careful.proofChecked, true);
+  assert.equal(rush.proofChecked, false);
+  assert.ok(rush.spoiledSheets > careful.spoiledSheets);
+  assert.equal(printwork.resolveMain01Printwork(found, 'V47_PRINT_MARK:ENDING').accepted, false);
+});
+
 test('the MAIN01 printing task turns proof, material, and four bundle decisions into persistent outcomes', () => {
   assert.equal(typeof printwork.resolveMain01Printwork, 'function',
     'a real printwork resolver must replace the fixed-answer checklist');

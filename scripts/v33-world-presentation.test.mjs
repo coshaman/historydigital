@@ -12,6 +12,18 @@ const objects = maps.flatMap(map => map.layers.find(l => l.name === 'Interaction
 const byName = name => objects.find(o => o.name === name);
 const state = (chapterId, date, realmId) => ({ world: { chapterId, date, activeRealm: realmId ? { id: realmId } : null } });
 
+test('consequence chatter requires the actual decision and both nearby witnesses', () => {
+  const exchange = ambientConversations.find(item => item.requiredWorldFlag === 'V47_A04_WAGES_PAID');
+  const roster = exchange.speakers.map(speaker => ({ id: speaker.hostId }));
+  const world = { player: { embodiment: null }, world: { worldFlags: {} }, hosts: Object.fromEntries(
+    roster.map((card, index) => [card.id, { mapId: 'printshop', position: { x: index + 2, y: 2 } }])) };
+  assert.equal(ambientBubbleFor(world, roster, { mapId: 'printshop' }, 1000, false, [exchange]), null);
+  world.world.worldFlags.V47_A04_WAGES_PAID = true;
+  assert.deepEqual(ambientBubbleFor(world, roster, { mapId: 'printshop' }, 1000, false, [exchange]), { exchange: exchange.speakers });
+  world.hosts[roster[1].id].mapId = 'nevsky';
+  assert.equal(ambientBubbleFor(world, roster, { mapId: 'printshop' }, 1000, false, [exchange]), null);
+});
+
 test('map cues follow chapter/date gates, including May letter and literary scope', () => {
   const first = state('V33_1847_PRINT', '1847-06-01');
   assert.equal(objectIsPresent(byName('교정쇄가 놓인 작업대'), first, quests), true);

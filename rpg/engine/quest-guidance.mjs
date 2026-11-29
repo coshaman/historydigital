@@ -44,6 +44,18 @@ function walkPath(state, map, target, { radius = 1, targetHostId = null, ignoreR
   if (crowdFallback) crowdFallback.crowdFallback = true;
   return crowdFallback;
 }
+// Movement assistance uses the same collision-aware route as the notebook.
+// It returns one real step; the caller must re-plan after the world advances.
+export function nextGuidedWalkStep(state, map, target) {
+  if (!target || target.mapId !== map?.mapId || state.world.currentMapId !== map.mapId)
+    return { status: 'UNAVAILABLE', direction: null };
+  const path = walkPath(state, map, target, {
+    radius: target.kind === 'npc' ? 2 : 1, targetHostId: target.npcId ?? null,
+  });
+  if (!path) return { status: 'BLOCKED', direction: null };
+  return path.length ? { status: 'WALKING', direction: path[0].id }
+    : { status: 'ARRIVED', direction: null };
+}
 function pathKo(path) {
   if (!path?.length) return '목적지 곁에 있습니다.';
   const groups = [];

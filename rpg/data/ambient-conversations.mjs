@@ -1,6 +1,18 @@
 // Small, authored exchanges between residents who are physically together.
 // This is staged street life, not a source quotation or a claim about a real person.
 export const ambientConversations = [
+  { mapIds: ['printshop'], requiredWorldFlag: 'V47_A04_WAGES_PAID', speakers: [
+    { hostId: 'print_apprentice_stepan', lineKo: '오늘은 빵 사서 갈게요. 집에서 기다리거든요.', mood: 'relieved' },
+    { hostId: 'printer_ekaterina', lineKo: '돈은 안주머니에 넣어. 먹 묻히지 말고.', mood: 'warm' },
+  ] },
+  { mapIds: ['printshop'], requiredPrintDecision: 'V47_PRINT_SHARE_WORKER_COPY', speakers: [
+    { hostId: 'print_apprentice_stepan', lineKo: '이 장은 제가 찍은 거예요. 끝 줄도 안 번졌지요?', mood: 'pleased' },
+    { hostId: 'editor_sofia', lineKo: '잘 나왔네. 접지 말고 판지 사이에 넣어 가.', mood: 'warm' },
+  ] },
+  { mapIds: ['inn-interior', 'bookshop-interior'], requiredWorldFlag: 'V47_A02_PARTIAL_REFUND', speakers: [
+    { hostId: 'seamstress_anna', lineKo: '돌려주신 돈은 받았어요. 책 나오면 소식은 주세요.', mood: 'steady' },
+    { hostId: 'bookseller_lev', lineKo: '그래요. 다음엔 두 번 걸음 하지 않게 사람을 보낼 테니.', mood: 'calm' },
+  ] },
   { mapIds: ['market-quay'], speakers: [
     { hostId: 'market_nadezhda', lineKo: '로만이 수레를 빼면 다시 물건을 펴겠어요.', mood: 'focused' },
     { hostId: 'porter_gavrila', lineKo: '그럼 자루부터 이쪽으로 옮깁시다.', mood: 'helpful' },

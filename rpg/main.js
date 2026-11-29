@@ -5,7 +5,7 @@ import { decorateCardsWithEraProfiles } from './engine/era-profiles.mjs';
 import { objectIsPresent, questPrerequisitesMet } from './engine/world-presentation.mjs';
 import { questChoices, continuationQuest, fixedEventWaitForWitness, europeNewsWaitForReaders, resolveObjectQuest, retainProgressionAction, formatStoryActionGuidanceKo } from './engine/quest-presentation.mjs';
 import { questOutcomeSummary } from './engine/quest-outcome-summary.mjs';
-import { formatMissionActionKo, guideToMapObject, guideToResident, questRosterTargetHostId, resolveGuidedPossessionInteraction, resolveQuestGuidance } from './engine/quest-guidance.mjs';
+import { nextGuidedWalkStep, formatMissionActionKo, guideToMapObject, guideToResident, questRosterTargetHostId, resolveGuidedPossessionInteraction, resolveQuestGuidance } from './engine/quest-guidance.mjs';
 import { ownsKeyboardInput, observationText } from './engine/player-presentation.mjs';
 import { availableDiscussionQuests, discussionBoardView, discussionFollowUpAfterTurn, discussionPromptsForHost, discussionQuestInstruction, discussionReflectionPromptsForHost, discussionReplyAction, discussionReplyChoices, formatDiscussionQuestTaskKo, formatQueuedDiscussionTaskKo, nextDiscussionInstructionForQuest, resolveQueuedDiscussionPrompt, shouldOpenDiscussionBoard, shouldShowQuestTracker } from './engine/discussion-quests.mjs';
 import { dialogueSessionNeedsReconnect, dialogueSpeakerLabel, mayOfferDiscussionPrompt, selectDialogueTurn } from './engine/dialogue-response.mjs';
@@ -245,10 +245,12 @@ async function openDialogueSession(card, actorCard, signal) {
   if (!result.sessionToken || result.mode !== 'AI') { saveApiError({ endpoint: '/api/rpg/session/start', kind: 'http_error', status: response.status, code: result.mode || 'invalid_session' }); throw Object.assign(new Error('dialogue_session_invalid'), { apiCode: result.mode || 'invalid_session' }); }
   return { token: result.sessionToken, mode: 'AI' };
 }
-let missionGuidance = null, destinationPinned = false, journalReturnFocus = null, sourceDrawerOpen = false;
+let missionGuidance = null, destinationPinned = localStorage.getItem('v47-destination-pin') === 'on'
+  || (localStorage.getItem('v47-destination-pin') !== 'off' && Boolean(state.world.v47?.focusStoryId)), journalReturnFocus = null, sourceDrawerOpen = false;
 let characterListOpen = false, characterListReturnView = null;
 let lastDialogActions = [], lastDialogOptions = {};
 let queuedDiscussionInquiry = null, showAllDiscussionQuestions = false;
+let guidedWalk = null;
 const tutorialStorageKey = 'v34-tutorial-stage';
 let tutorialStage = localStorage.getItem(tutorialStorageKey) ?? '0';
 const tutorialCopy = [
@@ -722,6 +724,12 @@ function updateHud() {
   caseContextButton.hidden = !caseContext?.roles?.[host.id] || Boolean(state.endingId);
   const activeMissionQuest = questList.find(quest => quest.id === missionGuidance.questId);
   const questNext = $('#mission-quest-next');
+  const actionDetails = $('#mission-action-details');
+  actionDetails.hidden = true;
+  if (actionDetails.dataset.questId !== activeMissionQuest?.id) {
+    actionDetails.open = false;
+    actionDetails.dataset.questId = activeMissionQuest?.id ?? '';
+  }
   questNext.hidden = true;
   questNext.textContent = '';
   const missionDiscussion = !focusedInquiry
@@ -766,6 +774,7 @@ function updateHud() {
       .find(object => object.id === activeMissionQuest.entry?.objectId);
     if (actionChoices.length) {
       questNext.hidden = false;
+      actionDetails.hidden = false;
       const choiceCopy = actionChoices.map(action => {
         const requiredPeople = (action.requiredPresentHostIds ?? [])
           .map(id => cards.find(card => card.id === id)?.displayNameKo).filter(Boolean);
@@ -941,6 +950,15 @@ function updateHud() {
   const requiredRole = cards.find(card => card.id === requiredRoleId);
   roleButton.hidden = !requiredRole || requiredRoleId === state.player.embodiment;
   if (requiredRole) roleButton.textContent = `${requiredRole.displayNameKo} 찾아 빙의하기`;
+  let walkButton = $('#mission-walk');
+  if (!walkButton) {
+    walkButton = document.createElement('button'); walkButton.id = 'mission-walk'; walkButton.type = 'button';
+    walkButton.addEventListener('click', toggleGuidedWalk);
+    $('#mission-pin').parentElement.append(walkButton);
+  }
+  const walkingStep = nextGuidedWalkStep(state, map, missionGuidance.target);
+  walkButton.hidden = !guidedWalk && walkingStep.status !== 'WALKING';
+  walkButton.textContent = guidedWalk ? '걷기 멈추기' : missionGuidance.target?.kind === 'exit' ? '표시된 출구까지 걷기' : '목표 근처까지 걷기';
   $('#mission-pin').disabled = !missionGuidance.target;
   $('#mission-pin').setAttribute('aria-pressed', String(destinationPinned && Boolean(missionGuidance.target)));
   $('#mission-pin').textContent = destinationPinned && missionGuidance.target ? '목적지 표시 중' : '목적지 표시';
@@ -1130,6 +1148,7 @@ function closeJournal() {
 function toggleDestinationPin() {
   if (!missionGuidance?.target) return;
   destinationPinned = !destinationPinned;
+  localStorage.setItem('v47-destination-pin', destinationPinned ? 'on' : 'off');
   updateHud(); requestRender();
 }
 function setDiscussionFocus(target) {
@@ -1414,7 +1433,7 @@ function selectV47Story(storyId) {
   if (enteringStory) delete next.player.dialogueGrowth.trackedDiscussion;
   setState(next);
   if (enteringStory && guide.status !== 'COMPLETE') {
-    destinationPinned = true;
+    destinationPinned = localStorage.getItem('v47-destination-pin') !== 'off';
     updateHud(); requestRender();
   }
   localStorage.setItem('v33-rpg-save', saveGame(next));
@@ -2277,6 +2296,35 @@ function inspect(object) {
       }
       sayRecord(`인쇄 작업 · ${choice.label}`);
     } })));
+    if (stage.proofComparison) {
+      const proof = stage.proofComparison;
+      const board = document.createElement('section'); board.className = 'proof-comparison';
+      board.setAttribute('aria-label', '견본과 시험 인쇄 대조');
+      for (const [label, text] of [['표제 견본', proof.model], ['시험 인쇄', proof.proof]]) {
+        const row = document.createElement('p');
+        const caption = document.createElement('span'); caption.textContent = label;
+        const wording = document.createElement('strong'); wording.lang = 'ru'; wording.textContent = text;
+        row.append(caption, wording); board.append(row);
+      }
+      const prompt = document.createElement('p');
+      prompt.textContent = proof.feedbackKo || '어디가 달라졌나요? 오식을 먼저 찾으면 재교정을 5분 줄일 수 있습니다.';
+      board.append(prompt);
+      if (!proof.located) for (const option of proof.options) {
+        const button = document.createElement('button'); button.textContent = option.labelKo;
+        button.addEventListener('click', () => {
+          let next = copy(state);
+          const previous = next.world.v47.printwork ?? createMain01PrintworkState();
+          const result = resolveMain01Printwork(previous, `V47_PRINT_MARK:${option.id}`);
+          if (!result.accepted) return;
+          next.world.v47.printwork = result.state;
+          const elapsed = result.state.workMinutes - previous.workMinutes;
+          if (elapsed > 0) next = advanceWorldTime(next, elapsed, maps);
+          setState(next); localStorage.setItem('v33-rpg-save', saveGame(next)); inspect(object);
+        });
+        board.append(button);
+      }
+      $('#actions').prepend(board);
+    }
     return;
   }
   if (object.type === 'npc') {
@@ -2746,12 +2794,51 @@ function restoreCharacterListView() {
   if (previous) say(previous.title, previous.text, previous.actions, previous.options);
   else sayRecord('인물 목록을 닫았다.');
 }
+function stopGuidedWalk() {
+  if (!guidedWalk) return;
+  clearTimeout(guidedWalk.timer); guidedWalk = null;
+  const button = $('#mission-walk'); if (button) button.textContent = '목표 근처까지 걷기';
+}
+function toggleGuidedWalk() {
+  if (guidedWalk) { stopGuidedWalk(); updateHud(); return; }
+  guidedWalk = { mapId: state.world.currentMapId, hostId: state.player.embodiment, questId: missionGuidance?.questId, steps: 0, timer: null };
+  destinationPinned = true;
+  const step = () => {
+    const walk = guidedWalk;
+    if (!walk) return;
+    if (document.hidden || activeDialogueHost || state.endingId || document.querySelector('dialog[open]')
+      || !$('#learning-screen').hidden || walk.mapId !== state.world.currentMapId
+      || walk.hostId !== state.player.embodiment || walk.questId !== missionGuidance?.questId || walk.steps >= 200) {
+      stopGuidedWalk(); updateHud(); return;
+    }
+    const route = nextGuidedWalkStep(state, currentMap(), missionGuidance?.target);
+    if (route.status !== 'WALKING') {
+      stopGuidedWalk(); updateHud();
+      sayRecord(route.status === 'ARRIVED' ? '도착했습니다. E 또는 살펴보기를 누르세요.' : '여기서 멈췄습니다. 목표와 주변 길을 확인하세요.');
+      return;
+    }
+    const result = moveActor(state, route.direction, currentMap(), maps);
+    if (!result.moved) { stopGuidedWalk(); updateHud(); sayRecord('길이 막혀 멈췄습니다. 주변을 살펴보세요.'); return; }
+    walk.steps++; setState(result.state); tutorialAdvance('move'); lastMoveAt = performance.now();
+    walk.timer = setTimeout(step, 160);
+  };
+  step();
+}
+// Any manual interaction cancels assistance; it never selects an action or crosses a door.
+document.addEventListener('pointerdown', event => { if (!event.target.closest?.('#mission-walk')) stopGuidedWalk(); }, true);
+document.addEventListener('keydown', () => stopGuidedWalk(), true);
 function move(direction) {
+  stopGuidedWalk();
   if (activeDialogueHost) finishConversation(activeDialogueHost);
   if (state.endingId || !$('#learning-screen').hidden) return;
   const result = moveActor(state, direction, currentMap(), maps);
   if (result.moved) { setState(result.state); tutorialAdvance('move'); lastMoveAt = performance.now(); }
-  else sayRecord('벽이나 가구가 길을 막고 있다.');
+  else {
+    updateHud(); requestRender();
+    sayRecord(missionGuidance?.target
+      ? `길이 막혔습니다. 다시 확인한 경로 · ${missionGuidance.howKo}`
+      : '벽이나 가구가 길을 막고 있습니다.');
+  }
 }
 function finishConversation(hostId) {
   const key = activeDialogueKey;

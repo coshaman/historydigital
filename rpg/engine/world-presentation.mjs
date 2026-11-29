@@ -8,6 +8,8 @@ export function ambientBubbleFor(state, hostCards, map, time, paused = false, ex
   const presentIds = new Set(hostCards.filter(card => card.id !== state.player.embodiment
     && state.hosts?.[card.id]?.mapId === map.mapId && state.hosts[card.id]?.historicalAliveAndPresent !== false).map(card => card.id));
   const available = exchanges.filter(item => (item.mapIds ?? []).includes(map.mapId)
+    && (!item.requiredWorldFlag || state.world?.worldFlags?.[item.requiredWorldFlag])
+    && (!item.requiredPrintDecision || state.world?.v47?.printwork?.decisions?.includes(item.requiredPrintDecision))
     && item.speakers?.length === 2 && item.speakers.every(speaker => presentIds.has(speaker.hostId))
     && item.speakers.every(speaker => {
       const position = state.hosts[speaker.hostId]?.position;
@@ -17,7 +19,9 @@ export function ambientBubbleFor(state, hostCards, map, time, paused = false, ex
       + Math.abs(state.hosts[item.speakers[0].hostId].position.y - state.hosts[item.speakers[1].hostId].position.y) <= 10);
   if (available.length) {
     const offset = [...map.mapId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-    const exchange = available[(Math.floor(time / period) + offset) % available.length];
+    const consequenceExchanges = available.filter(item => item.requiredWorldFlag || item.requiredPrintDecision);
+    const pool = consequenceExchanges.length ? consequenceExchanges : available;
+    const exchange = pool[(Math.floor(time / period) + offset) % pool.length];
     return { exchange: exchange.speakers };
   }
   const residents = hostCards.filter(card => card.ambientLines?.length
