@@ -1,18 +1,18 @@
-# Completion audit — candidate2395565
+# MAIN01 수정·검수 기록
 
-Goal is active. This file records requirements and actual evidence, not an approval of completion.
+2026-11-29, 실행 코드 6912ed3 기준. 원격 반영 여부는 Git 커밋 기록으로 확인한다.
 
-| Requirement | Current evidence | Status |
+독립 검수자는 같은 배점으로 75 → 85 → 88 → 90점을 매겼다. 기준판과 두 번째 판은 MAIN01의 마차 추격 이후 부엌 문 후일담까지 플레이했다. 마지막 두 차례는 추가 기능과 발견한 문제를 집중 검수했다. 최신판 전체를 네 번 완주했다는 뜻은 아니다. 각 경로와 미검증 사항은 동봉한 네 검수 보고서에 남겼다.
+
+| 요청 | 반영한 내용 | 확인한 범위 |
 | --- | --- | --- |
-| Content and scenario improvement | New workshop intro, twelve choice responses, proof-comparison mechanic, successful/failed pursuit return scenes, three conditional in-world exchanges | Implemented; most main route changes played; conditional ambient observations pending |
-| Dialogue improvement | Workshop and Stepan character changes; distinct reactions tied to acts; voice/register audits pass; independent85 review confirms improvement | Proven in reviewed main route; new comparison response review pending |
-| Visual elements/design | Metal type faces, wooden rack, material counters, split desktop layout, reduced non-target map highlights | Implemented; desktop/mobile actual captures and clicks recorded |
-| Quest convenience | Named required-role button, roster ordering fix, persistent pins, collapsed details, old discussions collapsed, blocked-path refresh, guided walking | Implemented; actual role/pin/settings/walk-arrival/button-cancel verified; round3 independent verdict pending |
-| Independent feedback and revisions | Same reviewer: baseline75, revised85; reports retain exact play scope. Round3 evaluates new comparison and guided walking | Ongoing; no90+ score yet |
-| Required checks | Previous full check passed. Candidate2395565 full check running. Focused tests34, presentation9, exam6, lint/static checks passed | Final terminal exit pending |
-| Existing five endings |125-route reducer matrix running; does not constitute browser traversal | Pending |
-| Final master push | Local candidates30fe9ca and2395565; no push of these yet | Pending quality gate |
+| 상황 속에서 이어지는 대사 | 인쇄소 도입 6개 발화, 인쇄 선택에 따른 12개 반응, 스테판 인물 설정, 추격 후 귀환 장면 | 도입·작업 결과·추격 성공 뒤 후일담 실제 플레이. 실패 귀환은 자동 검사 |
+| 행동이 결과로 이어지는 콘텐츠 | 오식 판독, 교정에 드는 시간, 종이·잉크·폐지 소비, 안나 환불의 수령인 수정 | 오조판 4분, 판독 오답 2분, 정답 후 교정 15분, 기본 교정 20분, 서두름 5분과 다른 산출물 실제 확인 |
+| 퀘스트 편의성 | 담당 인물 전환 버튼, 출입 가능한 인물 추천, 목적지 표시 설정 저장, 완료 조건 접기, 실제 경로를 따라 걷기 | 인물 전환·설정 재접속 유지·수동 취소·6칸 이동·도착 후 E 대기 실제 확인 |
+| 화면과 작업 도구 | 활자·나무 조판대 표현, 재료 수량, 데스크톱 분할, 모바일 교정 단일 스크롤 | 1280×720 및 390×844 화면·클릭 확인. 긴 작업에서는 세로 스크롤 허용 |
+| 선택 이후 주변 반응 | 임금 지급·노동자 사본·안나 환불에 따른 주변 대화 3쌍 | 조건·거리·같은 맵 제한 자동 검사 통과. 말풍선 발생의 화면 확인은 미실시 |
+| 기존 엔딩 유지 | 다섯 엔딩의 125개 경로 계산 검사 | 통과. 브라우저에서 125회 완주한 결과가 아님 |
 
-Additional old v33 core suite fails25 tests identically on prior masterc7f7a3a and the candidate (same test names and assertion blocks). This is disclosed in REGRESSION_STATUS.md, not represented as a pass. No verifier was weakened to make the candidate green.
+검수자의 90점은 MAIN01의 플레이 경험에 대한 평가다. MAIN03·MAIN05 완성, 모든 자유 대화와 분기, 모든 역사 출처의 재감사까지 포괄하지 않는다. 실제 역사와 허구를 구분하는 기존 출처 구조를 유지했으며, 새 허구 대사를 역사 인용으로 등록하지 않았다.
 
-Keep full scope active until90+ independent rating is supported by actual play, outstanding material defects are addressed, final checks terminate, and master push is verified remotely. Reviewer scores are subjective assessments with the stated rubric and play scope, not a universal quality guarantee.
+최종 자동 검사 결과는 REGRESSION_STATUS.md에 기록한다. 기존 core 검사 25건 실패는 기준판에서도 동일하게 재현됐다. 검사를 삭제하거나 기준을 낮춰 통과시키지 않았다.

@@ -1,19 +1,8 @@
 {
-  "schemaVersion": "V33_ENDING_ROUTE_MATRIX_V4",
+  "schemaVersion": "V33_ENDING_ROUTE_MATRIX_V5",
   "status": "PASS",
   "fixtureType": "reducer-route-vectors; host coordinates are fixtures, not physical traversal evidence",
-  "mixedActionVectorCount": 23,
-  "unavailableActionVectors": [
-    {
-      "actions": [
-        "HOLD_FOR_CORRECTION",
-        "HOLD_NOTICE",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
-      ],
-      "reason": "Ending actions are mutually exclusive: official filing, outbound delivery, local reading, or final refusal is required by the selected ending."
-    }
-  ],
+  "mixedActionVectorCount": 27,
   "distinctEndingIds": [
     "UVAROV",
     "BELINSKY",
@@ -21,7 +10,7 @@
     "KHOMYAKOV",
     "DOSTOEVSKY_PETRASHEVSKY"
   ],
-  "routeCount": 121,
+  "routeCount": 125,
   "routes": [
     {
       "endingId": "UVAROV",
@@ -33,24 +22,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -62,24 +53,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -91,24 +84,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -120,25 +116,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -150,24 +148,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -179,24 +179,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -208,24 +210,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -237,24 +241,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -266,24 +272,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -295,25 +304,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -325,24 +336,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -354,24 +367,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -383,24 +398,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -412,24 +429,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -441,24 +460,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -470,25 +492,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -500,24 +524,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -529,24 +555,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -558,24 +586,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -587,24 +617,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -616,24 +648,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -645,25 +680,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -675,24 +712,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "UVAROV",
@@ -704,24 +743,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -741,16 +782,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -770,16 +813,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -799,16 +844,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -828,17 +876,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -858,16 +908,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -887,16 +939,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -908,24 +962,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -937,24 +993,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -966,24 +1024,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -995,25 +1056,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1025,24 +1088,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1054,24 +1119,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1083,24 +1150,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1112,24 +1181,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1141,24 +1212,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1170,25 +1244,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1200,24 +1276,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1229,24 +1307,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1258,24 +1338,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1287,24 +1369,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1316,24 +1400,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1345,25 +1432,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1375,24 +1464,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "BELINSKY",
@@ -1404,24 +1495,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1441,16 +1534,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1470,16 +1565,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1499,16 +1596,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1528,16 +1627,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1557,16 +1658,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1586,16 +1689,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1607,24 +1712,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1636,24 +1743,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1665,24 +1774,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1694,24 +1805,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1723,24 +1836,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1752,24 +1867,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1781,24 +1898,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1810,24 +1929,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1839,24 +1960,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1868,24 +1991,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1897,24 +2022,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1926,24 +2053,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1955,24 +2084,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -1984,24 +2115,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -2013,24 +2146,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -2042,24 +2177,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -2071,24 +2208,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "HERZEN",
@@ -2100,24 +2239,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2137,16 +2278,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2166,17 +2310,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2196,16 +2342,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2225,17 +2374,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2255,16 +2406,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2284,17 +2438,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2306,24 +2462,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2335,25 +2494,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2365,24 +2526,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2394,25 +2558,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2424,24 +2590,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2453,25 +2622,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2483,24 +2654,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2512,25 +2686,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2542,24 +2718,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2571,25 +2750,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2601,24 +2782,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2630,25 +2814,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "REFUSE_NAMING",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2660,24 +2846,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2689,25 +2878,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2719,24 +2910,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2748,25 +2942,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2778,24 +2974,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "KHOMYAKOV",
@@ -2807,25 +3006,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "PRESERVE_LETTER"
+        "PRESERVE_LETTER",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2845,16 +3046,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2874,16 +3077,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2903,16 +3108,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2932,17 +3140,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2962,16 +3172,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -2991,16 +3203,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3012,24 +3226,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3041,24 +3257,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3070,24 +3288,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3099,25 +3320,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3129,24 +3352,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3158,24 +3383,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3195,16 +3422,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3224,16 +3453,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3253,16 +3484,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3282,17 +3516,19 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3312,16 +3548,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3341,16 +3579,18 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3362,24 +3602,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3391,24 +3633,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "CARRY_NOTICE_ABROAD",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3420,24 +3664,27 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "nekrasov_reconstruction",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3449,25 +3696,27 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "KEEP_LOCAL_READING",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
         "bookseller_lev",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3479,24 +3728,26 @@
       "actions": [
         "HOLD_FOR_CORRECTION",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3508,24 +3759,26 @@
       "actions": [
         "ASK_FOR_SOURCE",
         "HOLD_NOTICE",
-        "FILE_OFFICIAL_REPORT",
-        "REFUSE_NAMING"
+        "REFUSE_NAMING",
+        "FILE_OFFICIAL_REPORT"
       ],
       "sourcesRead": [
         "OBJ-SOV-1847",
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
     },
     {
       "endingId": "DOSTOEVSKY_PETRASHEVSKY",
@@ -3545,16 +3798,144 @@
         "LIT-TURGENEV-KHOR-KALYNYCH-1847",
         "OBJ-WS-NEKRASOV-EDITORIAL-1848",
         "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
         "OBJ-WS-PETRASHEVSKY-REPORT-1849",
         "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
       ],
       "hosts": [
-        "nekrasov_reconstruction",
+        "print_apprentice_stepan",
         "printer_ekaterina",
         "courier_pavel",
+        "reader_darya",
         "clerk_alexei"
       ],
-      "date": "1849-05-05"
+      "date": "1849-12-22"
+    },
+    {
+      "endingId": "DOSTOEVSKY_PETRASHEVSKY",
+      "variant": 0,
+      "circleLearning": "attended",
+      "examOutcome": "passed",
+      "examCorrectCount": 5,
+      "promotionStatus": "promoted",
+      "actions": [
+        "RETURN_MANUSCRIPT",
+        "HOLD_NOTICE",
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
+      ],
+      "sourcesRead": [
+        "OBJ-SOV-1847",
+        "LIT-TURGENEV-KHOR-KALYNYCH-1847",
+        "OBJ-WS-NEKRASOV-EDITORIAL-1848",
+        "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
+        "OBJ-WS-PETRASHEVSKY-REPORT-1849",
+        "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
+      ],
+      "hosts": [
+        "print_apprentice_stepan",
+        "printer_ekaterina",
+        "courier_pavel",
+        "reader_darya",
+        "clerk_alexei"
+      ],
+      "date": "1849-12-22"
+    },
+    {
+      "endingId": "UVAROV",
+      "variant": 0,
+      "circleLearning": "attended",
+      "examOutcome": "passed",
+      "examCorrectCount": 5,
+      "promotionStatus": "promoted",
+      "actions": [
+        "RETURN_MANUSCRIPT",
+        "HOLD_NOTICE",
+        "PRESERVE_LETTER",
+        "REGISTER_SEPARATE_OWNERSHIP"
+      ],
+      "sourcesRead": [
+        "OBJ-SOV-1847",
+        "LIT-TURGENEV-KHOR-KALYNYCH-1847",
+        "OBJ-WS-NEKRASOV-EDITORIAL-1848",
+        "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
+        "OBJ-WS-PETRASHEVSKY-REPORT-1849",
+        "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849",
+        "OBJ-WS-DOSTOEVSKY-ARREST-ORDER-1849"
+      ],
+      "hosts": [
+        "print_apprentice_stepan",
+        "printer_ekaterina",
+        "courier_pavel",
+        "reader_darya",
+        "clerk_alexei"
+      ],
+      "date": "1849-12-22"
+    },
+    {
+      "endingId": "DOSTOEVSKY_PETRASHEVSKY",
+      "variant": 0,
+      "circleLearning": "attended",
+      "examOutcome": "passed",
+      "examCorrectCount": 5,
+      "promotionStatus": "promoted",
+      "actions": [
+        "HOLD_FOR_CORRECTION",
+        "HOLD_NOTICE",
+        "PRESERVE_LETTER",
+        "REFUSE_NAMING"
+      ],
+      "sourcesRead": [
+        "OBJ-SOV-1847",
+        "LIT-TURGENEV-KHOR-KALYNYCH-1847",
+        "OBJ-WS-NEKRASOV-EDITORIAL-1848",
+        "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
+        "OBJ-WS-PETRASHEVSKY-REPORT-1849",
+        "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849"
+      ],
+      "hosts": [
+        "print_apprentice_stepan",
+        "printer_ekaterina",
+        "courier_pavel",
+        "reader_darya",
+        "clerk_alexei"
+      ],
+      "date": "1849-12-22"
+    },
+    {
+      "endingId": "UVAROV",
+      "variant": 0,
+      "circleLearning": "attended",
+      "examOutcome": "passed",
+      "examCorrectCount": 5,
+      "promotionStatus": "promoted",
+      "actions": [
+        "HOLD_FOR_CORRECTION",
+        "HOLD_NOTICE",
+        "PRESERVE_LETTER",
+        "REGISTER_SEPARATE_OWNERSHIP"
+      ],
+      "sourcesRead": [
+        "OBJ-SOV-1847",
+        "LIT-TURGENEV-KHOR-KALYNYCH-1847",
+        "OBJ-WS-NEKRASOV-EDITORIAL-1848",
+        "OBJ-WS-NEKRASOV-1849-ISSUE-NOTICE",
+        "OBJ-BELINSKY-LETTER-GOGOL-1847",
+        "OBJ-WS-PETRASHEVSKY-REPORT-1849",
+        "OBJ-WS-MIKHAIL-DOSTOEVSKY-LETTER-1849",
+        "OBJ-WS-DOSTOEVSKY-ARREST-ORDER-1849"
+      ],
+      "hosts": [
+        "print_apprentice_stepan",
+        "printer_ekaterina",
+        "courier_pavel",
+        "reader_darya",
+        "clerk_alexei"
+      ],
+      "date": "1849-12-22"
     }
   ]
 }

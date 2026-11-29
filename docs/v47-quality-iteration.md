@@ -51,3 +51,9 @@ Implemented from that review:
 - Reviewer round3 actual play confirms manual-arrow walking cancellation, cross-exit walking/E wait, wrong title4minutes, wrong mark2minutes, correct mark then careful proof15minutes, rush5minutes and different material/item outputs on alternative choices. Captured desktop/mobile screenshots. Interim88-89, not90.
 - Fixed reviewer two P2 findings: proof uses one journal scroll flow with no nested actions/text scrolling and hides touch movement keys during proof; role recommendations filter destination-map legal access before ranking, avoiding inaccessible Lev recommendation before accessible Pavel. New regression verifies destination access; focused suite35pass, build/lintpass. Reviewer asked to recheck both before final score. Candidate2395565 full check and125-route five-ending matrix both finished exit0; targeted changes are later.
 - Reviewer round3 finalized88/100 on the pre-P2-fix loaded build. Request round4 targeted actual recheck of proof scroll/access and discovery. Added entry-menu action “현재 목적지까지 걷기” which returns to ordinary mission view and starts the existing physical walking assistance, so first-scene overview no longer hides its entry. Entry/walk tests30 pass and static integrity passes. No90 claim yet.
+
+## 최종 재평가
+
+6912ed3에서 독립 검수자가 모바일 판독 단일 스크롤, 접근 가능한 파벨 우선 추천, 첫 화면 걷기를 실제 클릭으로 재확인해 90/100을 부여했다. 점수는 75→85→88→90이며 배점과 검수 범위를 변경하지 않았다. 마지막 검수는 집중 재검증이고 전체 캠페인 신규 완주는 아니다. 상세 경로는 artifacts/v47/QUALITY_ITERATION/ROUND4_REVIEW.md에 있다. 앞의 Pending 문장은 당시 진행 기록이며 최신 상태는 COMPLETION_AUDIT.md와 REGRESSION_STATUS.md를 따른다.
+
+최신 실행 코드 6912ed3의 전체 npm run check는 종료 코드 0으로 끝났다(session53333). 최종 정적 빌드도 595개 파일로 정상 생성됐다. 별도 구형 core 검사 실패와 브라우저 미검증 범위는 REGRESSION_STATUS.md 및 독립 보고서에 유지한다.
