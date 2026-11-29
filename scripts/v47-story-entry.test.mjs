@@ -511,3 +511,17 @@ test('Anna refund effects belong to Anna rather than unrelated Darya', () => {
   assert.equal(change.rumor.fromHostId, 'seamstress_anna');
   assert.ok(!JSON.stringify(change).includes('reader_darya'));
 });
+
+test('role recommendation checks access to the quest scene before ranking nearby residents', () => {
+  const quest = quests.find(item => item.id === 'V47_MAIN01_A02');
+  const state = game.createInitialState({ maps, hostCards, quests: [quest], startMapId: 'printshop' });
+  state.world.chapterId = quest.chapterId; state.world.date = quest.date;
+  state.world.v47.focusStoryId = 'MAIN01';
+  for (const id of quest.prerequisiteQuestIds ?? []) state.quests[id] = { status: 'resolved' };
+  state.player.embodiment = 'printer_ekaterina';
+  state.hosts.printer_ekaterina.mapId = 'printshop';
+  const restrictedMaps = structuredClone(maps);
+  restrictedMaps[quest.entry.mapId].metadata.access = { allowedCharacterIds: ['courier_pavel'] };
+  const guide = resolveQuestGuidance({ state, maps: restrictedMaps, quests: [quest], hostCards });
+  assert.equal(questRosterTargetHostId(guide), 'courier_pavel');
+});

@@ -36,6 +36,17 @@
 .proof-comparison strong{font:20px/1.3 Georgia,serif}
 .proof-comparison p>span{font-size:12px;min-width:70px;color:#765738}
 .actions .proof-comparison button{display:inline-block;margin:3px 5px 0 0;font-size:12px;max-width:100%}
+.lower.has-proof.has-actions .journal{display:block;overflow-y:auto}
+.lower.has-proof.has-actions #journal-text{max-height:none;overflow:visible}
+.lower.has-proof.has-actions .actions{max-height:none;overflow:visible}
+.lower.has-proof .touch-pad{visibility:hidden}
+@media(max-width:760px){
+  .lower.has-proof{grid-template-rows:minmax(0,1fr)}
+  .lower.has-proof .touch-pad{display:none}
+  .proof-comparison{padding:8px}
+  .proof-comparison strong{font-size:18px}
+  .proof-comparison p{margin-bottom:5px}
+}
 .type-setter-rack{padding:8px;background:#3b2b20;box-shadow:inset 0 3px 7px #130d09;border:2px solid #725333}
 .actions .type-setter-rack .type-tile{background:linear-gradient(#e5dfcc,#b5b09e 75%,#827b69);border-color:#ddd3b8 #625b4b #514939 #b6ac91;color:#28261f;box-shadow:0 3px 0 #1b1711,inset 1px 1px #f6edd6;text-shadow:0 1px #eee7d6;transform:translateY(-1px)}
 .actions .type-setter-rack .type-tile:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #655e4c}

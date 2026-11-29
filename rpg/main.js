@@ -466,7 +466,7 @@ function say(title, text, actions = [], { keepMissionContext = false } = {}) {
   $('.lower').classList.toggle('has-actions', visibleActions.length > 0);
   $('.lower').classList.toggle('story-overview', storyOverview);
   $('.lower').classList.toggle('show-mission-context', showMissionContext);
-  $('.lower').classList.remove('has-typesetter');
+  $('.lower').classList.remove('has-typesetter', 'has-proof');
   $('.actions').classList.remove('roster-options', 'type-setter-active', 'timeline-puzzle-active', 'history-event-options');
   $('#mission-tracker').hidden = !shouldShowQuestTracker({ ending: Boolean(state.endingId), hasActions: visibleActions.length > 0,
     storyOverview, activeDialogue: Boolean(activeDialogueHost), keepVisible: keepMissionContext });
@@ -1453,6 +1453,10 @@ function selectV47Story(storyId) {
   const activities = entry.activitiesKo?.length
     ? `\n\n현장 활동\n${entry.activitiesKo.map(item => `· ${item.labelKo} — ${item.startKo}`).join('\n')}` : '';
   const nextActions = [
+    ...(missionGuidance?.target ? [{ label: '현재 목적지까지 걷기', run: () => {
+      say('지금 할 일', guide.currentTaskKo, [], { keepMissionContext: true });
+      updateHud(); toggleGuidedWalk();
+    } }] : []),
     { label: `현재 퀘스트 확인 · ${guide.currentTitleKo}`,
       subcopy: `${guide.currentTaskKo} · 수첩에서 장소와 다음 행동을 확인합니다`, run: openJournal },
     { label: '퀘스트에 맞는 인물 고르기', subcopy: '인물 목록에서 이름을 누르면 그 사람으로 바로 움직입니다', run: openCharacterList },
@@ -2297,6 +2301,7 @@ function inspect(object) {
       sayRecord(`인쇄 작업 · ${choice.label}`);
     } })));
     if (stage.proofComparison) {
+      $('.lower').classList.add('has-proof');
       const proof = stage.proofComparison;
       const board = document.createElement('section'); board.className = 'proof-comparison';
       board.setAttribute('aria-label', '견본과 시험 인쇄 대조');

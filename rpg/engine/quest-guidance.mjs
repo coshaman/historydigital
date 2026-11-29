@@ -314,13 +314,19 @@ export function resolveQuestGuidance({ state, quests, maps, hostCards }) {
 
   if (!allowed.length) {
     const requiredIds = [...new Set((quest.actions ?? []).flatMap(action => action.hostIds))];
-    const available = requiredIds.map(id => {
+    const questMap = maps[quest.entry?.mapId];
+    const accessibleIds = requiredIds.filter(id => {
+      const card = hostCards.find(item => item.id === id);
+      return card && (!questMap || !mapAccessFailure(questMap, card, state.world.date));
+    });
+    const recommendedIds = accessibleIds.length ? accessibleIds : requiredIds;
+    const available = recommendedIds.map(id => {
       const person = state.hosts[id], directions = person?.mapId === mapId ? walkPath(state, map, person.position, { radius: 2, targetHostId: id }) : null;
       return { person, card: hostCards.find(item => item.id === id), walkDirections: directions };
     })
       .filter(item => item.person?.historicalAliveAndPresent && item.card && item.person.mapId === mapId && item.walkDirections !== null)
       .sort((a,b)=>a.walkDirections.length-b.walkDirections.length)[0];
-    const reachableHosts = requiredIds.map(id => ({ person: state.hosts[id], card: hostCards.find(item => item.id === id) }))
+    const reachableHosts = recommendedIds.map(id => ({ person: state.hosts[id], card: hostCards.find(item => item.id === id) }))
       .filter(item => item.person && item.card && item.person.historicalAliveAndPresent)
       .map(item => {
         const route = routeFrom(mapId,item.person.mapId,embodied,maps,state.world.date), publicRoute = routeFrom(mapId,item.person.mapId,null,maps,state.world.date);
