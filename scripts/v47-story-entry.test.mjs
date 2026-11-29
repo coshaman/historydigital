@@ -255,6 +255,8 @@ test('MAIN01 role-switch guidance names the action the selected character can ac
   const targetTask = quests.find(quest => quest.id === guide.questId)?.actions
     .find(action => action.hostIds.includes(targetId))?.labelKo;
   assert.ok(targetCard, 'the guide should point to an eligible character');
+  assert.equal(questRosterTargetHostId(guide), targetId,
+    'a different-map role is highlighted in the roster instead of the currently embodied resident');
   assert.ok(targetTask, 'the target character should have a concrete MAIN01 task');
   assert.ok(guide.reasonKo.includes(targetTask), `the journal should name the task: ${guide.reasonKo}`);
   assert.ok(guide.howKo.includes(targetTask), 'the route guidance should repeat the task to do after arrival');
@@ -497,4 +499,15 @@ test('MAIN01 purchase activity uses a real city-stall transaction with inventory
 test('MAIN01 typesetting stage shows the exact title the player must compose', () => {
   const stage = main01PrintworkStage(createMain01PrintworkState());
   assert.equal(stage.typeSetter.modelTitle, 'Семейство Тальниковых');
+});
+
+test('Anna refund effects belong to Anna rather than unrelated Darya', () => {
+  const refund = quests.find(quest => quest.id === 'V47_MAIN01_A02').actions
+    .find(action => action.id === 'V47_A02_REFUND_DEPOSIT');
+  const change = refund.effects.v47WorldChange;
+  assert.equal(change.money[0].toHostId, 'seamstress_anna');
+  assert.equal(change.inventory[0].toHostId, 'seamstress_anna');
+  assert.equal(change.relationships[0].toHostId, 'seamstress_anna');
+  assert.equal(change.rumor.fromHostId, 'seamstress_anna');
+  assert.ok(!JSON.stringify(change).includes('reader_darya'));
 });

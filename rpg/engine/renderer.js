@@ -302,7 +302,11 @@ export function createRenderer(canvas, assets) {
     for (const object of visibleObjects) {
       if (!isActionableInteraction(object, state, map, assets.quests)) continue;
       const x = ox + object.x * scale, y = oy + object.y * scale;
-      const pulse = reducedMotion ? .72 : .62 + (Math.sin(time / 520) + 1) * .12;
+      const focusedTarget = objective?.pinned && objective.target?.mapId === map.mapId;
+      const isTarget = focusedTarget && (objective.target.objectId === object.id
+        || (Math.floor(object.x / tile) === objective.target.x && Math.floor(object.y / tile) === objective.target.y));
+      const pulse = focusedTarget && !isTarget ? .28
+        : reducedMotion ? .72 : .62 + (Math.sin(time / 520) + 1) * .12;
       ctx.save(); ctx.globalAlpha = pulse; ctx.strokeStyle = '#f0d79e'; ctx.lineWidth = Math.max(1.5, 1.5 * scale);
       ctx.strokeRect(x + scale, y + scale, 14 * scale, 14 * scale);
       ctx.fillStyle = '#f0d79e'; ctx.beginPath(); ctx.arc(x + 14 * scale, y + 2 * scale, Math.max(1.5, scale * 1.7), 0, Math.PI * 2); ctx.fill(); ctx.restore();

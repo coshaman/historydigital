@@ -209,6 +209,11 @@ try {
     for (let i = 0; i < Number(move[2]); i += 1) { await page.keyboard.press(key); await page.waitForTimeout(120); }
   }
   await page.locator('#use').click();
+  for (let pageIndex = 0; pageIndex < 3; pageIndex += 1) {
+    const introNext = page.getByRole('button', { name: /^(이야기를 듣는다|활자함 앞에 앉는다)$/ });
+    if (!await introNext.isVisible()) break;
+    await introNext.click();
+  }
   const typeRack = page.locator('.type-setter-rack');
   await typeRack.waitFor({ state: 'visible', timeout: 5000 });
   await typeRack.scrollIntoViewIfNeeded();

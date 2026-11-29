@@ -20,7 +20,7 @@ import { attachV47StoryObjects, v47StoryQuests } from './data/v47-main-stories.m
 import { createMain01PrintworkState, main01PrintworkStage, migrateMain01DistributionState, resolveMain01Printwork } from './engine/v47-printwork.mjs';
 import { createMain01TimelineState, main01TimelineSources, main01TimelineStage, resolveMain01Timeline } from './engine/v47-main01-timeline.mjs';
 import { campaignForV47StoryProgress, resolveV47StoryEntry, resolveV47StoryMenuEntries, startV47StoryEntry } from './engine/v47-story-entry.mjs';
-import { attachMain01PursuitObjects, createMain01PursuitState, MAIN01_PURSUIT_CHECKPOINTS, MAIN01_PURSUIT_LIMIT, reachMain01PursuitCheckpoint, startMain01Pursuit } from './engine/v47-main01-pursuit.mjs';
+import { main01PursuitReturnScene, attachMain01PursuitObjects, createMain01PursuitState, MAIN01_PURSUIT_CHECKPOINTS, MAIN01_PURSUIT_LIMIT, reachMain01PursuitCheckpoint, startMain01Pursuit } from './engine/v47-main01-pursuit.mjs';
 import { attachMain01StorageShelves, createMain01StorageState, MAIN01_STORAGE_PACKETS, MAIN01_STORAGE_SHELVES, placeMain01StoragePacket } from './engine/v47-main01-storage.mjs';
 import { attachV47StoryBeatObjects, toV47StoryQuests } from './data/v47-story-beats.mjs';
 import { advanceMain01StoryDialogue, attachMain01ReturnDoors, canReturnToMain01Driver, main01ReturnDoor, main01StoryDialogueAllowsAi, main01StoryDialogueStage, main01StoryDialogueTrack } from './engine/v47-story-dialogue.mjs';
@@ -482,7 +482,6 @@ function say(title, text, actions = [], { keepMissionContext = false } = {}) {
 }
 const setState = candidate => {
   const next = migrateMain01DistributionState(candidate);
-  const oldHost = state?.player?.embodiment, oldQuest = missionGuidance?.questId;
   if (next?.historicalSession && next.world.currentMapId !== state?.world?.currentMapId) {
     next.historicalSession.visitedMapIds ??= [];
     if (!next.historicalSession.visitedMapIds.includes(next.world.currentMapId)) next.historicalSession.visitedMapIds.push(next.world.currentMapId);
@@ -493,7 +492,6 @@ const setState = candidate => {
   document.body.dataset.playerX = String(currentActor.position.x);
   document.body.dataset.playerY = String(currentActor.position.y);
   document.body.classList.toggle('historical-event-active', Boolean(state.historicalSession)); updateHud();
-  if (oldHost !== state.player.embodiment || oldQuest !== missionGuidance?.questId) { destinationPinned = false; updateHud(); }
   requestRender();
 };
 function currentMap() { return maps[state.world.currentMapId]; }
@@ -787,7 +785,16 @@ function updateHud() {
     questHostNames, discussionQuestData.quests.length, host?.id);
   discussionBoard.hidden = (!discussionView.visible && !reflectionPrompts.length)
     || Boolean(state.endingId) || inLiteraryScene;
-  if (shouldOpenDiscussionBoard({ queuedInquiry: Boolean(queuedDiscussionInquiry), positionPending: Boolean(discussionView.positionPrompts?.length), activeDialogue: Boolean(activeDialogueHost), missionInquiry: missionDiscussion?.phase === 'ASK' })) discussionBoard.open = true;
+  const boardSceneId = activeMissionQuest?.id ?? '';
+  if (discussionBoard.dataset.sceneId !== boardSceneId) {
+    discussionBoard.open = false;
+    discussionBoard.dataset.sceneId = boardSceneId;
+  }
+  // Old unfinished topics remain in the notebook, without reopening over
+  // every later scene. Explicitly tracked conversations retain their guide.
+  if (shouldOpenDiscussionBoard({ queuedInquiry: Boolean(queuedDiscussionInquiry),
+    positionPending: Boolean(focusedInquiry && discussionView.positionPrompts?.length),
+    activeDialogue: Boolean(activeDialogueHost) })) discussionBoard.open = true;
   $('#discussion-quest-progress').textContent = discussionView.progressKo;
   $('#discussion-quest-guidance').textContent = queuedDiscussionInquiry
     ? formatQueuedDiscussionTaskKo(focusedInquiry, {
@@ -923,6 +930,17 @@ function updateHud() {
   $('#mission-progress').textContent = state.historicalSession
     ? historicalSessionProgressLabelKo(historicalSceneForState(), state.historicalSession)
     : missionGuidance.progress?.totalSteps ? `${missionGuidance.progress.completedSteps} / ${missionGuidance.progress.totalSteps}` : '';
+  const requiredRoleId = questRosterTargetHostId(missionGuidance);
+  let roleButton = $('#mission-role');
+  if (!roleButton) {
+    roleButton = document.createElement('button');
+    roleButton.id = 'mission-role'; roleButton.type = 'button';
+    roleButton.addEventListener('click', openCharacterList);
+    $('#mission-pin').parentElement.append(roleButton);
+  }
+  const requiredRole = cards.find(card => card.id === requiredRoleId);
+  roleButton.hidden = !requiredRole || requiredRoleId === state.player.embodiment;
+  if (requiredRole) roleButton.textContent = `${requiredRole.displayNameKo} 찾아 빙의하기`;
   $('#mission-pin').disabled = !missionGuidance.target;
   $('#mission-pin').setAttribute('aria-pressed', String(destinationPinned && Boolean(missionGuidance.target)));
   $('#mission-pin').textContent = destinationPinned && missionGuidance.target ? '목적지 표시 중' : '목적지 표시';
@@ -1395,6 +1413,10 @@ function selectV47Story(storyId) {
   next.world.v47.focusStoryId = storyId;
   if (enteringStory) delete next.player.dialogueGrowth.trackedDiscussion;
   setState(next);
+  if (enteringStory && guide.status !== 'COMPLETE') {
+    destinationPinned = true;
+    updateHud(); requestRender();
+  }
   localStorage.setItem('v33-rpg-save', saveGame(next));
   if (guide.status === 'COMPLETE') {
     say(`${entry.titleKo} · ${entry.statusLabelKo}`, entry.introKo, [
@@ -2112,8 +2134,23 @@ function inspect(object) {
   }
   if (props.v47PuzzleId === 'MAIN01_PRINTWORK') {
     const savedPrintwork = state.world.v47?.printwork;
+    if (!savedPrintwork && !state.world.v47?.printworkIntroductionRead) {
+      const opening = questList.find(quest => quest.id === 'V47_MAIN01_PERMISSION');
+      const turns = opening?.dialogue ?? [];
+      const showOpening = (offset = 0) => say('인쇄소의 아침', turns.slice(offset, offset + 2).map(turn => `${turn.speakerKo} · ${turn.lineKo}`).join('\n\n'), [
+        { label: offset + 2 < turns.length ? '이야기를 듣는다' : '활자함 앞에 앉는다', run: () => {
+          if (offset + 2 < turns.length) { showOpening(offset + 2); return; }
+          const next = copy(state); next.world.v47 ??= {};
+          next.world.v47.printworkIntroductionRead = true;
+          setState(next); inspect(object);
+        } },
+      ]);
+      showOpening();
+      return;
+    }
     const printwork = savedPrintwork?.schemaVersion === 'V47_PRINTWORK_V2' ? savedPrintwork : createMain01PrintworkState();
     const stage = main01PrintworkStage(printwork);
+    const stockLabel = `마른 종이 ${printwork.inventory.dryPaper}장 · 젖은 종이 ${printwork.inventory.dampPaper}장 · 잉크 ${printwork.inventory.ink}회분 · 버린 종이 ${printwork.spoiledSheets}장`;
     if (!stage) {
       const questObject = { ...object, properties: object.properties.filter(item => item.name !== 'v47PuzzleId') };
       inspect(questObject); return;
@@ -2122,10 +2159,13 @@ function inspect(object) {
       const runTypeAction = actionId => {
         const journalScrollTop = $('.journal').scrollTop;
         const actionScrollTop = $('#actions').scrollTop;
-        const next = copy(state), previous = next.world.v47.printwork?.schemaVersion === 'V47_PRINTWORK_V2'
+        let next = copy(state);
+        const previous = next.world.v47.printwork?.schemaVersion === 'V47_PRINTWORK_V2'
           ? next.world.v47.printwork : createMain01PrintworkState();
         const result = resolveMain01Printwork(previous, actionId);
         next.world.v47.printwork = result.state;
+        const elapsedMinutes = result.state.workMinutes - previous.workMinutes;
+        if (elapsedMinutes > 0) next = advanceWorldTime(next, elapsedMinutes, maps);
         next.ledger.push({ eventType: 'V47_PRINTWORK_STEP', questId: 'V47_MAIN01_PERMISSION', actorHostId: next.player.embodiment,
           actionId, stage: previous.step, accepted: result.accepted, reason: result.reason ?? null,
           effects: result.effects ?? null, clockMinutes: next.world.clockMinutes, date: next.world.date });
@@ -2153,7 +2193,7 @@ function inspect(object) {
       const empty = stage.typeSetter.targetLength - slots.length;
       const diagram = document.createElement('div'); diagram.className = 'type-setter-board';
       const model = document.createElement('div'); model.className = 'type-setter-model';
-      model.innerHTML = `<span>표제 견본</span><strong lang="ru">${stage.typeSetter.modelTitle}</strong><small>견본을 보고 글자와 ‘간격’을 차례로 누르세요. 잘못 놓으면 ‘한 활자 되돌리기’, 처음부터는 ‘활자대를 비우기’. 키보드는 Tab 이동 뒤 Enter/Space.</small>`;
+      model.innerHTML = `<span>표제 견본</span><strong lang="ru">${stage.typeSetter.modelTitle}</strong><small>견본대로 글자와 간격을 놓으세요. 틀리면 한 활자씩 되돌릴 수 있습니다. Tab 이동 · Enter 선택.</small>`;
       const composed = document.createElement('div'); composed.className = 'type-setter-composition';
       composed.setAttribute('aria-label', `표제 활자 ${slots.length}/${stage.typeSetter.targetLength}개`);
       composed.textContent = `${slots.map(glyph => glyph === ' ' ? '　' : glyph).join('')}${'□'.repeat(Math.max(0, empty))}`;
@@ -2166,7 +2206,9 @@ function inspect(object) {
         button.setAttribute('aria-label', tile.glyph === ' ' ? '띄어쓰기 활자' : `활자 ${tile.glyph}`);
         button.addEventListener('click', () => runTypeAction(`V47_PRINT_TYPE_TILE:${tile.id}`)); rack.append(button);
       }
-      diagram.append(model, caption, composed, rack);
+      const stock = document.createElement('div'); stock.className = 'printwork-stock';
+      stock.textContent = stockLabel;
+      diagram.append(model, stock, caption, composed, rack);
       say(stage.title, stage.prompt, [
         { label: '한 활자 되돌리기', run: () => runTypeAction('V47_PRINT_TYPE_UNDO') },
         { label: '활자대를 비우기', run: () => runTypeAction('V47_PRINT_TYPE_RESET') },
@@ -2175,16 +2217,19 @@ function inspect(object) {
       $('.lower').classList.add('has-typesetter'); $('.actions').classList.add('type-setter-active'); $('#actions').prepend(diagram);
       return;
     }
-    say(stage.title, stage.prompt, stage.choices.map(choice => ({
+    say(stage.title, `${stage.prompt}\n\n${stockLabel}`, stage.choices.map(choice => ({
       label: choice.label, subcopy: choice.detail,
       disabled: (['V47_PRINT_CHECK_PROOF', 'V47_PRINT_RUSH_PROOF', 'V47_PRINT_USE_DRY_STOCK'].includes(choice.id)
         && (printwork.inventory.dryPaper < 1 || printwork.inventory.ink < 1))
         || (choice.id === 'V47_PRINT_USE_DAMP_STOCK' && (printwork.inventory.dampPaper < 1 || printwork.inventory.ink < 2)),
       run: () => {
-      const next = copy(state), saved = next.world.v47.printwork;
+      let next = copy(state);
+      const saved = next.world.v47.printwork;
       const priorPrintwork = saved?.schemaVersion === 'V47_PRINTWORK_V2' ? saved : createMain01PrintworkState();
       const result = resolveMain01Printwork(priorPrintwork, choice.id);
       next.world.v47.printwork = result.state;
+      const elapsedMinutes = result.state.workMinutes - priorPrintwork.workMinutes;
+      if (elapsedMinutes > 0) next = advanceWorldTime(next, elapsedMinutes, maps);
       if (result.accepted) {
         for (const item of result.effects.items) next.hosts[item.hostId].inventory.push(item.itemKo);
         for (const transfer of result.effects.money) {
@@ -2224,10 +2269,10 @@ function inspect(object) {
         [{ label: '활자와 재료를 다시 본다', run: () => inspect(object) }]);
       } else if (result.state.status === 'COMPLETE') {
         const recipients = result.state.outgoingItems.map(item => item.itemKo).join(' · ');
-        say('인쇄 작업을 마쳤다', `품삯과 납기를 따져 작업을 끝냈다. 장부와 인물 소지품에 남은 것: ${recipients}`,
+        say('인쇄 작업을 마쳤다', `${choice.reactionKo ? `${choice.reactionKo}\n\n` : ''}작업을 끝냈다. 남은 것: ${recipients}`,
           [{ label: '연감 작업을 계속한다', run: () => inspect({ ...object, properties: object.properties.filter(item => item.name !== 'v47PuzzleId') }) }]);
       } else {
-        say('작업을 이어간다', `다음 · ${main01PrintworkStage(result.state).title}`,
+        say('작업을 이어간다', `${choice.reactionKo ? `${choice.reactionKo}\n\n` : ''}다음 · ${main01PrintworkStage(result.state).title}`,
           [{ label: '다음 작업', run: () => inspect(object) }]);
       }
       sayRecord(`인쇄 작업 · ${choice.label}`);
@@ -2374,7 +2419,10 @@ function inspect(object) {
     const priorAction = priorEntry ? priorQuest?.actions.find(item => item.id === priorEntry.actionId) : null;
     const chainContext = priorAction ? `\n\n앞선 일 · ${priorAction.resultKo}` : '';
     const title = chain ? `${chain.titleKo} · ${chain.stage}/${chain.stageCount}` : activeQuest.titleKo;
-    const turns = activeQuest.dialogue ?? [];
+    const pursuitReturn = activeQuest.id === 'V47_MAIN01_A08'
+      ? main01PursuitReturnScene(state.world.v47?.main01Pursuit?.status) : null;
+    const scenePremise = pursuitReturn?.premiseKo ?? activeQuest.premiseKo ?? activeQuest.objectiveKo ?? '';
+    const turns = pursuitReturn?.dialogue ?? activeQuest.dialogue ?? [];
     const formatTurns = lines => lines.map(line => `${line.speakerKo} · ${line.lineKo}`).join('\n');
     if (activeQuest.id === 'V47_MAIN01_A10' && choiceStates.length) {
       const almanacChased = state.world.v47?.main01Pursuit?.status === 'COMPLETE';
@@ -2407,7 +2455,7 @@ function inspect(object) {
             : '스테판 · 소피야네 모임에 오던 사람들이 또 왔어요. 책이 안 나온다는 걸 알면서도 오늘은 함께 읽을 자리를 물어보러 왔대요.'
       : '';
     const authoredExchange = [carriageFollowup, formatTurns(turns)].filter(Boolean).map(line => `\n\n${line}`).join('');
-    say(title, `${activeQuest.premiseKo ?? activeQuest.objectiveKo ?? ''}${authoredExchange}${chainContext}${guidance}`, opts);
+    say(title, `${scenePremise}${authoredExchange}${chainContext}${guidance}`, opts);
   } else {
     const title = object.name || '작업장';
     say(title, '종이와 활자에 손이 닿은 흔적이 남아 있다. 여기서 보이는 물건은 한 사람이 확인한 만큼만 기록할 수 있다.', []);

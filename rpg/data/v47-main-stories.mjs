@@ -16,6 +16,13 @@ export const v47StoryQuests = [
     objectiveKo: '인쇄소에서 「탈니코프 가족」의 제목을 조판하고 첫 장을 찍을 준비를 한다.',
     premiseKo: '예카테리나가 활자함과 교정쇄를 앞에 두고 있다. 표제를 맞춘 뒤 종이 상태와 납기를 정하자.',
     entry: { mapId: 'printshop', objectId: 9047 }, sourceIds: [],
+    dialogueStatus: 'NEWLY_AUTHORED_FROM_V47_SCENARIO', dialogue: sceneDialogue(
+      ['스테판', '예카테리나 이바노브나, 이 이름도 그대로 놓아요? 스타니츠키라고 돼 있는데, 아까 오신 분은 여자분이잖아요.'],
+      ['예카테리나', '필명이야. 원고에 적힌 대로 놓아. 성을 네 짐작대로 고치면 안 된다.'],
+      ['스테판', '집에선 아버지가 저더러 책을 만든다면서 왜 읽지는 못하느냐고 하셨어요. 오늘은 한 장 가져가도 될까요?'],
+      ['예카테리나', '일단 첫 장부터 찍어 보자. 읽을 만하게 나왔는지 네가 먼저 봐.'],
+      ['소피야', '서점에서 또 사람을 보냈어요. 허가가 났다는데 책은 왜 안 오느냐고요.'],
+      ['예카테리나', '활자는 허가장 보고 저절로 서지 않아요. 종이도 모자라고요. 오늘 찍을 몫부터 정해 주세요. 애들한텐 밤까지 남으란 말 아직 하지 마시고.']),
     actions: [
       action('V47_A01_COLLATE_PROOFS', ['printer_ekaterina', 'print_apprentice_stepan'], '교정쇄와 활자 수를 맞춘다', '스테판과 예카테리나가 표제를 맞춰 첫 장을 찍었다. 읽기에 앞서 책장을 제일 먼저 펼친 사람은 식자공이었다.', { situationKo: '1848년 연감 인쇄 작업을 시작했다.', flags: { V47_MAIN01_PROOFS_COLLATION: true } }),
       action('V47_A01_SECURE_WAGES', ['nekrasov_reconstruction', 'editor_sofia'], '먼저 작업자 품삯을 마련한다', '종이 대금보다 작업자 품삯부터 계산했다. 편집부는 출고가 늦어질 수 있다는 사실을 서점에 전해야 했다.', { situationKo: '연감 인쇄 작업의 임금 지급을 우선했다.', flags: { V47_MAIN01_WAGES_PRIORITIZED: true }, v47WorldChange: { money: [{ fromHostId: 'editor_sofia', toHostId: 'print_apprentice_stepan', amount: 2 }], relationships: [{ fromHostId: 'print_apprentice_stepan', toHostId: 'editor_sofia', trustDelta: 4 }] } }),

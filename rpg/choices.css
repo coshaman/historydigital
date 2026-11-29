@@ -29,6 +29,10 @@
 .type-setter-model span,.type-setter-model small{color:#614a31;font:12px/1.45 'Noto Serif KR',serif}
 .type-setter-model strong{color:#30251b;font:clamp(17px,2vw,22px)/1.35 Georgia,serif;letter-spacing:.02em;overflow-wrap:anywhere}
 .type-setter-caption{font:11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#715536}
+.printwork-stock{padding:6px 8px;margin:6px 0 10px;border-block:1px solid #a98e62;color:#574028;font:12px/1.5 'Noto Serif KR',serif}
+.type-setter-rack{padding:8px;background:#3b2b20;box-shadow:inset 0 3px 7px #130d09;border:2px solid #725333}
+.actions .type-setter-rack .type-tile{background:linear-gradient(#e5dfcc,#b5b09e 75%,#827b69);border-color:#ddd3b8 #625b4b #514939 #b6ac91;color:#28261f;box-shadow:0 3px 0 #1b1711,inset 1px 1px #f6edd6;text-shadow:0 1px #eee7d6;transform:translateY(-1px)}
+.actions .type-setter-rack .type-tile:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #655e4c}
 .type-setter-composition{min-height:42px;margin:5px 0 8px;padding:3px 7px;border-bottom:2px solid #785a36;background:#efe2c2;color:#2a211b;font:clamp(17px,2vw,24px)/1.5 Georgia,serif;letter-spacing:.05em;overflow-wrap:anywhere}
 .type-setter-rack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .actions .type-tile{display:block;width:100%;min-width:0;max-width:none;min-height:42px;padding:4px 2px;border:1px solid #94764a;background:#e8d8b3;color:#30241a;text-align:center;font:20px Georgia,serif;box-shadow:0 2px 0 #927148;cursor:pointer}
@@ -116,6 +120,9 @@ body.learning-active{overflow:hidden}body.learning-active .game-shell{visibility
 @media(max-width:650px){.api-settings{width:calc(100vw - 14px);max-height:calc(100dvh - 14px);padding:16px 13px}.api-settings-actions button{flex:1 1 42%}}
 .mission-controls button,.tutorial-card button,.quest-journal button{min-height:44px;border:1px solid #94754a;background:#3a2a1e;color:#f0dfbd;padding:8px 12px;font:14px 'Noto Serif KR',serif;cursor:pointer}
 .mission-controls button[aria-pressed="true"],.journal-done{border-color:#c49c62;color:#ffdf9b}
+.mission-controls #mission-role{border-color:#c49c62;color:#ffdf9b}
+.mission-controls #mission-role[hidden]{display:none}
+@media(max-width:760px){.mission-controls #mission-role{grid-column:1/-1}}
 kbd{font:11px 'IBM Plex Mono',monospace;color:#d8c59f}
 .pin-legend{position:absolute;right:14px;bottom:12px;padding:7px 10px;background:#201813e8;border:1px solid #b7925d;color:#ffdfa0;font-size:14px;pointer-events:none}
 .tutorial-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:8px 10px;background:#3a2a1e;border-left:3px solid #d0ac6b;font-size:15px;line-height:1.45}
@@ -260,6 +267,16 @@ kbd{font:11px 'IBM Plex Mono',monospace;color:#d8c59f}
 .lower.has-typesetter{align-items:start}
 .lower.has-typesetter .journal{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a98350 #241c17}
 .lower.has-typesetter .actions.type-setter-active{max-height:none;overflow:visible}
+@media(min-width:761px){
+  .lower.has-typesetter .section-head,.lower.has-typesetter #headline{display:none}
+  .type-setter-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}
+  .type-setter-board .type-setter-model,.type-setter-board .printwork-stock,.type-setter-board .type-setter-caption,.type-setter-board .type-setter-composition{grid-column:1;margin-block:0}
+  .type-setter-board .type-setter-rack{grid-column:2;grid-row:1/5;align-self:start;grid-template-columns:repeat(8,minmax(0,1fr))}
+  .type-setter-board .type-setter-model small{font-size:11px;line-height:1.4}
+  .actions .type-setter-rack .type-tile{min-height:36px;font-size:20px}
+  .type-setter-board .type-setter-composition{min-height:34px;line-height:1.2;font-size:20px}
+  .lower.has-typesetter .record-line,.lower.has-typesetter .journal-tools{display:none}
+}
 
 /* A change of dialogue must not resize the map or its surrounding columns. */
 .game-shell{width:100%;grid-template-columns:minmax(0,1fr)}

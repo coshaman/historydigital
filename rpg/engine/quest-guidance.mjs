@@ -6,8 +6,8 @@ const propsOf = object => Object.fromEntries((object?.properties ?? []).map(item
 const tileOf = object => ({ x: Math.floor(object.x / 16), y: Math.floor(object.y / 16) });
 const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 export function questRosterTargetHostId(guidance) {
-  return guidance?.target?.kind === 'npc' ? guidance.target.npcId ?? null
-    : ['POSSESS', 'SWITCH'].includes(guidance?.taskType) ? guidance.hostId ?? null : null;
+  return guidance?.requiredHostId ?? (guidance?.target?.kind === 'npc' ? guidance.target.npcId ?? null
+    : ['POSSESS', 'SWITCH'].includes(guidance?.taskType) ? guidance.hostId ?? null : null);
 }
 export function resolveGuidedPossessionInteraction(guidance, nearby = []) {
   if (!['POSSESS', 'SWITCH'].includes(guidance?.taskType))
@@ -324,14 +324,14 @@ export function resolveQuestGuidance({ state, quests, maps, hostCards }) {
     const completionGuide = quest.id === 'V47_MAIN01_PERMISSION'
       ? `인쇄소 작업대에서 7단계를 끝낸 뒤 ‘${targetActionLabel}’를 선택하면 이 목표가 완료됩니다.`
       : `도착해 ‘${targetActionLabel}’를 실행하면 이 목표가 완료됩니다.`;
-    if (targetHost && available) return { ...base, taskType: 'SWITCH', actionKo: `${targetHost.card.displayNameKo}에게 빙의하세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `${pathKo(available.walkDirections)} E로 살펴본 뒤 ‘${targetHost.card.displayNameKo}에게 빙의하기’를 고르세요. ${completionGuide}`, placeKo: map.metadata.displayNameKo, target: { mapId, kind: 'npc', npcId: targetHost.person.id, x: targetHost.person.position.x, y: targetHost.person.position.y }, blocked: false };
+    if (targetHost && available) return { ...base, requiredHostId: targetHost.person.id, taskType: 'SWITCH', actionKo: `${targetHost.card.displayNameKo}에게 빙의하세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `${pathKo(available.walkDirections)} E로 살펴본 뒤 ‘${targetHost.card.displayNameKo}에게 빙의하기’를 고르세요. ${completionGuide}`, placeKo: map.metadata.displayNameKo, target: { mapId, kind: 'npc', npcId: targetHost.person.id, x: targetHost.person.position.x, y: targetHost.person.position.y }, blocked: false };
     if (targetHost?.person && targetHost.person.mapId !== mapId) {
       const route = targetHost.route ?? routeFrom(mapId, targetHost.person.mapId, embodied, maps, state.world.date);
-      if (route?.length && targetHost.walkDirections) return { ...base, taskType: 'TRAVEL', actionKo: `${targetHost.card.displayNameKo}에게 가세요 · 표시된 출구로 이동하세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `${pathKo(targetHost.walkDirections)} 인물 목록에서 ${targetHost.card.displayNameKo}에게 바로 빙의할 수도 있습니다. 그다음 ${completionGuide}`, placeKo: maps[targetHost.person.mapId]?.metadata.displayNameKo, target: { ...route[0], kind: 'exit', finalMapId: targetHost.person.mapId }, route, blocked: false };
+      if (route?.length && targetHost.walkDirections) return { ...base, requiredHostId: targetHost.person.id, taskType: 'TRAVEL', actionKo: `${targetHost.card.displayNameKo}에게 가세요 · 표시된 출구로 이동하세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `${pathKo(targetHost.walkDirections)} 인물 목록에서 ${targetHost.card.displayNameKo}에게 바로 빙의할 수도 있습니다. 그다음 ${completionGuide}`, placeKo: maps[targetHost.person.mapId]?.metadata.displayNameKo, target: { ...route[0], kind: 'exit', finalMapId: targetHost.person.mapId }, route, blocked: false };
       const publicRoute = targetHost.publicRoute ?? routeFrom(mapId, targetHost.person.mapId, null, maps, state.world.date);
-      if (publicRoute?.length) return { ...base, taskType: 'RELEASE', actionKo: `현재 몸을 놓아주세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `화면의 놓아주기를 누르세요. 관찰자가 되면 공개된 길로 ${targetHost.card.displayNameKo}를 찾아가 몸을 맡기세요. ${completionGuide}`, placeKo: maps[targetHost.person.mapId]?.metadata.displayNameKo, target: null, blocked: false };
+      if (publicRoute?.length) return { ...base, requiredHostId: targetHost.person.id, taskType: 'RELEASE', actionKo: `현재 몸을 놓아주세요`, reasonKo: `다음에 맡길 일 · ${targetActionLabel}`, howKo: `화면의 놓아주기를 누르세요. 관찰자가 되면 공개된 길로 ${targetHost.card.displayNameKo}를 찾아가 몸을 맡기세요. ${completionGuide}`, placeKo: maps[targetHost.person.mapId]?.metadata.displayNameKo, target: null, blocked: false };
     }
-    return { ...base, taskType: 'SWITCH', actionKo: `${targetHost?.card.displayNameKo ?? requiredIds.map(id=>hostCards.find(c=>c.id===id)?.displayNameKo).filter(Boolean).join(' 또는 ')}의 시야로 바꾸세요`, reasonKo: `이 단계는 현재 몸으로 처리할 수 없습니다.`, howKo: '몸을 놓아준 뒤 해당 인물을 찾아가세요. 수첩의 목적지는 허용된 길만 표시합니다.', placeKo: targetHost?.person ? maps[targetHost.person.mapId]?.metadata.displayNameKo : map.metadata.displayNameKo, target: null, blocked: true, blockedReasonKo: '이 인물은 이 기록을 처리할 권한이 없습니다.' };
+    return { ...base, requiredHostId: targetHost?.person?.id ?? null, taskType: 'SWITCH', actionKo: `${targetHost?.card.displayNameKo ?? requiredIds.map(id=>hostCards.find(c=>c.id===id)?.displayNameKo).filter(Boolean).join(' 또는 ')}의 시야로 바꾸세요`, reasonKo: `이 단계는 현재 몸으로 처리할 수 없습니다.`, howKo: '몸을 놓아준 뒤 해당 인물을 찾아가세요. 수첩의 목적지는 허용된 길만 표시합니다.', placeKo: targetHost?.person ? maps[targetHost.person.mapId]?.metadata.displayNameKo : map.metadata.displayNameKo, target: null, blocked: true, blockedReasonKo: '이 인물은 이 기록을 처리할 권한이 없습니다.' };
   }
 
   const known = new Set([...(embodied.privateKnowledgeIds ?? []), ...(embodied.knownEvidenceIds ?? [])]);
@@ -355,7 +355,7 @@ export function resolveQuestGuidance({ state, quests, maps, hostCards }) {
           && requiredSources(action).includes(missingSourceId)) }))
       .find(item => item.person?.historicalAliveAndPresent && item.card
         && findSource(missingSourceId, item.card, maps, mapId));
-    if (alternate) return { ...base, taskType: 'SWITCH', actionKo: `${alternate.card.displayNameKo}에게 몸을 맡기세요`,
+    if (alternate) return { ...base, requiredHostId: alternate.hostId, taskType: 'SWITCH', actionKo: `${alternate.card.displayNameKo}에게 몸을 맡기세요`,
       reasonKo: `${sourceAnywhere.name}을 읽은 뒤 「${alternate.action.labelKo}」를 선택할 수 있습니다.`,
       howKo: `인물 목록에서 ${alternate.card.displayNameKo}를 고른 다음 ${sourceAnywhere.name}이 있는 곳으로 가세요. 자료를 읽고 이 목표로 돌아오면 됩니다.`,
       placeKo: maps[sourceAnywhere.mapId]?.metadata.displayNameKo ?? sourceAnywhere.mapId, target: null, blocked: false };

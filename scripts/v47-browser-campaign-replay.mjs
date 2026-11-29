@@ -969,6 +969,11 @@ async function runRoute(browser, base, routeName) {
             }
             if (quest.id === 'V47_MAIN01_PERMISSION'
               && propertyMap(targetObject).v47PuzzleId === 'MAIN01_PRINTWORK') {
+              for (let pageIndex = 0; pageIndex < 3; pageIndex += 1) {
+                const introNext = page.getByRole('button', { name: /^(이야기를 듣는다|활자함 앞에 앉는다)$/ });
+                if (!await introNext.isVisible()) break;
+                await introNext.click();
+              }
               const workChoices = routeName === 'ALTERNATE' ? [
                 '지금 인쇄대로 보낸다', '젖은 종이에 잉크를 더 올린다',
                 '주문 장부를 편집실에 둔다', '서점 주문을 취소하고 장부를 정리한다',

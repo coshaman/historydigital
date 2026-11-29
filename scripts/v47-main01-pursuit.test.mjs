@@ -1,8 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { main01PursuitReturnScene } from '../rpg/engine/v47-main01-pursuit.mjs';
 import { walkableTilesReachableFromArrivals } from '../rpg/data/walkable-placement.mjs';
 import { attachMain01PursuitObjects, createMain01PursuitState, MAIN01_PURSUIT_CHECKPOINTS, MAIN01_PURSUIT_LIMIT, reachMain01PursuitCheckpoint, startMain01Pursuit } from '../rpg/engine/v47-main01-pursuit.mjs';
+
+test('pursuit return scene distinguishes recovered parcel from an unsuccessful search', () => {
+  assert.equal(main01PursuitReturnScene('NOT_STARTED'), null);
+  assert.equal(main01PursuitReturnScene('ACTIVE'), null);
+  const success = main01PursuitReturnScene('COMPLETE');
+  const missed = main01PursuitReturnScene('MISSED');
+  assert.match(success.premiseKo, /꾸러미를 내려놓는다/);
+  assert.match(missed.premiseKo, /빈손/);
+  assert.notDeepEqual(success.dialogue, missed.dialogue);
+});
 
 test('MAIN01 pursuit requires following the trail and escaping through the side gate', () => {
   let state = createMain01PursuitState();

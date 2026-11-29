@@ -51,11 +51,29 @@ const stageRows = [
   },
 ];
 
+// Newly authored fictional reactions, not quotations from historical people.
+const reactions = {
+  V47_PRINT_CHECK_PROOF: '예카테리나 · 한 장 더 가져와. 스테판, 이번에는 네가 소리 내어 읽어 봐.',
+  V47_PRINT_RUSH_PROOF: '스테판 · 그럼 넘깁니다. 아까 끝 줄이 좀 흐렸는데… 제가 옆에서 보겠습니다.',
+  V47_PRINT_USE_DRY_STOCK: '예카테리나 · 먹을 얇게 올려. 서두르다 종이 두 장 버리지 말고.',
+  V47_PRINT_USE_DAMP_STOCK: '스테판 · 말릴 자리가 없어요. 제 외투 걷어 놓고 거기다 널게요.',
+  V47_PRINT_SEND_SUBSCRIPTIONS: '소피야 · 언제 나오느냐고 또 묻겠지요. 이번엔 제가 답장을 쓰겠습니다.',
+  V47_PRINT_HOLD_SUBSCRIPTIONS: '소피야 · 파벨한테는 오늘 서점에 갈 일 없다고 해 주세요. 헛걸음은 시키지 맙시다.',
+  V47_PRINT_CONSIGN_BOOKSHOP: '파벨 · 통지만 들고 가면 또 제 소매를 붙잡겠군요. 레프한테 직접 드리고 오지요.',
+  V47_PRINT_RETURN_BOOKSHOP: '소피야 · 레프에게 먼저 알려야겠어요. 손님한테 책값 받기 전에요.',
+  V47_PRINT_SHARE_WORKER_COPY: '스테판 · 손부터 씻고 올게요. 집에 가져가기도 전에 먹칠을 할 뻔했네.',
+  V47_PRINT_KEEP_EDITOR_COPY: '스테판 · 그럼 다 보신 뒤에 불러 주세요. 오늘은 아직 멀리 안 갑니다.',
+  V47_PRINT_RECYCLE_REMAINDER: '예카테리나 · 깨끗한 뒷면은 남겨 둬. 다음 교정 볼 때 써야지.',
+  V47_PRINT_SAVE_UNBOUND_COPY: '스테판 · 끈은 느슨하게 묶을게요. 안쪽 장까지 눅눅합니다.',
+};
 const almanacTitle = 'Семейство Тальниковых';
 const typeTiles = [
   ...[...almanacTitle].map((glyph, index) => ({ id: `sort-${String(index).padStart(2, '0')}`, glyph })),
   ...['я', 'д', 'э'].map((glyph, index) => ({ id: `sort-decoy-${index}`, glyph })),
 ];
+// Fixed compartment order: keep sort IDs stable in saves without laying out
+// the entire answer from left to right beneath the model.
+typeTiles.sort((a, b) => a.glyph.localeCompare(b.glyph, 'ru') || a.id.localeCompare(b.id));
 
 export function createMain01PrintworkState() {
   return { schemaVersion: 'V47_PRINTWORK_V2', step: 0, status: 'IN_PROGRESS', decisions: [], allocations: [], outgoingItems: [],
@@ -127,7 +145,7 @@ export function main01PrintworkStage(state) {
   return {
     title: stage.title,
     prompt: stage.prompt,
-    choices: stage.choices.map(([id, label, detail, valid]) => ({ id, label, detail, valid })),
+    choices: stage.choices.map(([id, label, detail, valid]) => ({ id, label, detail, valid, reactionKo: reactions[id] ?? '' })),
     ...(state.step === 0 ? { typeSetter: {
       composition: [...(state.composition ?? [])],
       targetLength: [...almanacTitle].length,

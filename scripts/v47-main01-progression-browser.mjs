@@ -98,6 +98,11 @@ try {
   for (let i = 0; i < 7; i += 1) await page.keyboard.press('ArrowUp');
   await page.keyboard.press('e');
   await page.waitForTimeout(300);
+  for (let pageIndex = 0; pageIndex < 3; pageIndex += 1) {
+    const introNext = page.getByRole('button', { name: /^(이야기를 듣는다|활자함 앞에 앉는다)$/ });
+    if (!await introNext.isVisible()) break;
+    await introNext.click();
+  }
   const printChoiceButtons = await page.locator('#actions button').allTextContents();
   assert.ok(printChoiceButtons.length > 0, 'the print ledger opens a consequential field choice');
   const printChoiceOutcome = { title: await page.locator('#headline').textContent(),
