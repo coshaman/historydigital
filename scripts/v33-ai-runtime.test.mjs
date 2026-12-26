@@ -1051,3 +1051,26 @@ test('Responses provider classifies transport failures without exposing the thro
   await assert.rejects(provider.generate({ input: {}, format: {} }));
   assert.equal(provider.lastFailureCode, 'network_error');
 });
+test('brief greetings and follow-up questions use different directions and retain the last exchange', async () => {
+  const calls = [];
+  const service = createRpgAiService({
+    secret: 'test-signing-secret-at-least-32-bytes-long', store: new MemorySessionStore(),
+    allowedOrigins: ['https://game.example'], provider: { generate: async req => {
+      calls.push(req);
+      return validTurn(req.input.scene.id, req.input.character.id);
+    } }
+  });
+  const opened = await service.handle(request('POST', '/api/rpg/session/start', { hostId: 'printer_ekaterina', actorHostId: 'clerk_alexei' }));
+  let sessionToken = opened.body.sessionToken;
+  for (const playerInput of ['안녕하세요!', '왜요?']) {
+    const result = await service.handle(request('POST', '/api/rpg/dialogue', {
+      sessionToken, requestId: 'brief-turn-00000' + calls.length, playerInput, actorRelations: {}, actorActions: []
+    }));
+    assert.equal(result.status, 200);
+    sessionToken = result.body.sessionToken || sessionToken;
+  }
+  assert.match(calls[0].instructions, /지금은 인사다/);
+  assert.doesNotMatch(calls[1].instructions, /지금은 인사다/);
+  assert.match(calls[1].instructions, /recentTurns의 마지막 문답/);
+  assert.equal(calls[1].input.recentTurns[0].text, '안녕하세요!');
+});

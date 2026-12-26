@@ -43,7 +43,10 @@ export function createRiverHud({close,cards}) {
     <nav id="dock" aria-label="거리 조작"></nav>
     <div id="notice" role="status" hidden></div>
     <button id="resume" hidden>이어서 보기</button>
-    <dialog id="satchel"><header>내 수첩<button id="done">닫기</button></header><section></section></dialog>`);
+    <dialog id="satchel" aria-label="게임 메뉴"><header>게임 메뉴<button id="done">닫기</button></header><section></section>
+      <label class="light-option"><input type="checkbox" id="light-graphics">가벼운 화면<span>배경 효과와 해상도를 낮춥니다.</span></label>
+      <p class="keys">방향키로 이동 · E 살펴보기 · J 수첩<br>숫자로 선택 · Esc 닫기</p>
+    </dialog>`);
   const meta = $('.top-meta'), drawer = $('#satchel section');
   meta.insertAdjacentHTML('beforeend','<button id="trails">의뢰</button><button id="menu" aria-label="더 보기">☰</button>');
   for (const id of ['save','load','release','source-drawer-open','tutorial-replay','settings-open']) drawer.append($('#'+id));

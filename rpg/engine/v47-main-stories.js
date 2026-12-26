@@ -700,7 +700,11 @@ function resolveAutonomousArrestRoute(v47, hosts, date) {
 
 function advanceV47World(state, { date = state?.world?.date, clockMinutes = state?.world?.clockMinutes ?? 0 } = {}) {
   if (!state?.world || typeof date !== 'string') return state;
-  const next = structuredClone(state);
+  return advanceV47Draft(structuredClone(state),date,clockMinutes);
+}
+
+// Only for a private, already cloned simulation draft. Public advanceV47World stays immutable.
+function advanceV47Draft(next,date,clockMinutes) {
   const v47 = ensureV47State(next);
   ensureHostHealth(v47, next.hosts);
   fireAnchors(v47, date, clockMinutes, next.hosts);
@@ -780,6 +784,6 @@ function applyCholeraIntervention(state, { actionId, hostId = null, targetHostId
   return { ok: true, state: next };
 }
 
-const V47MainStories = { WORLD_EVENT_ANCHORS, STORY_GUIDANCE, createV47State, registerStoryBeats, registerV47Maps, advanceV47World, applyCholeraIntervention, getV47MissionQuest, getV47CompletionGuidance, julianDateToGregorian };
+const V47MainStories = { WORLD_EVENT_ANCHORS, STORY_GUIDANCE, createV47State, registerStoryBeats, registerV47Maps, advanceV47World, advanceV47Draft, applyCholeraIntervention, getV47MissionQuest, getV47CompletionGuidance, julianDateToGregorian };
 if (typeof module !== 'undefined' && module.exports) module.exports = V47MainStories;
 globalThis.V47MainStories = V47MainStories;

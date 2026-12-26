@@ -10,6 +10,19 @@ await fs.mkdir(output, { recursive: true });
 await fs.copyFile(path.join(root, 'index.html'), path.join(output, 'index.html'));
 await fs.copyFile(path.join(root, 'chancery.html'), path.join(output, 'chancery.html'));
 await fs.cp(path.join(root, 'rpg'), path.join(output, 'rpg'), { recursive: true });
+// One cacheable fetch for public RPG records instead of hundreds of small round trips.
+const startup = {};
+for (const directory of ['maps','characters','data','quests','ai']) {
+  for(const file of (await fs.readdir(path.join(output,'rpg',directory))).sort()){
+    if(!file.endsWith('.json')) continue;
+    const id = './rpg/'+directory+'/'+file;
+    startup[id] = JSON.parse(await fs.readFile(path.join(output,id),'utf8'));
+  }
+}
+await fs.writeFile(path.join(output,'rpg','startup.json'),JSON.stringify(startup));
+const entry = path.join(output,'index.html');
+await fs.writeFile(entry,(await fs.readFile(entry,'utf8')).replace('</head>',
+  '<link rel="preload" href="rpg/startup.json" as="fetch" crossorigin>\n</head>'));
 for (const file of legacyRuntimeFiles) await fs.copyFile(path.join(root, file), path.join(output, file));
 for (const directory of ['assets', 'data', 'narrative', 'vendor']) await fs.cp(path.join(root, directory), path.join(output, directory), { recursive: true });
 await fs.writeFile(path.join(output, 'rpg/ai/config.js'), '// AI requests use the same-origin Vercel Function at /api/rpg/.\n');

@@ -137,12 +137,15 @@ export function createRenderer(canvas, assets) {
     assetFrameQueued = true;
     requestAnimationFrame(() => {
       assetFrameQueued = false;
-      if (latestDrawArgs) draw(...latestDrawArgs);
+      if (latestDrawArgs && !document.hidden) {
+        const [state, map, , lastMoveAt, objective] = latestDrawArgs;
+        draw(state, map, performance.now(), lastMoveAt, objective);
+      }
     });
   }
   function getImage(url) {
     url=String(url);
-    if (!images.has(url)) { const image = new Image(); image.onload = () => { mapCache.clear(); redrawAfterAssetLoad(); }; image.src = url; images.set(url, image); }
+    if (!images.has(url)) { const image = new Image(); image.onload = redrawAfterAssetLoad; image.src = url; images.set(url, image); }
     return images.get(url);
   }
   const tileImage = getImage(new URL('../assets/petersburg-tiles.png', import.meta.url));
@@ -153,11 +156,16 @@ export function createRenderer(canvas, assets) {
   const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   let reducedMotion = motionPreference?.matches ?? false;
   motionPreference?.addEventListener?.('change', event => { reducedMotion = event.matches; redrawAfterAssetLoad(); });
+  let lightweight = false;
   function resize() {
-    const rect = canvas.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    // Pixel art needs no supersampling on large, high-DPI displays.
+    const ratio = Math.min(window.devicePixelRatio || 1, lightweight ? 1 : 1.5,
+      Math.sqrt((lightweight ? 960000 : 2150000) / Math.max(1,rect.width*rect.height)));
     const width = Math.max(1, Math.round(rect.width * ratio)), height = Math.max(1, Math.round(rect.height * ratio));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     ctx.imageSmoothingEnabled = false;
+    return rect;
   }
   function mapCanvas(map) {
     if (mapCache.has(map.mapId)) return mapCache.get(map.mapId);
@@ -176,24 +184,42 @@ export function createRenderer(canvas, assets) {
     mapCache.set(map.mapId, surface);
     return surface;
   }
-  let lastCamera;
+  let lastCamera, lastMap, lastActor, moving=false;
+  const tracks=new Map();
+  function sample(id,point,time) {
+    let track=tracks.get(id);
+    if (!track || point.x!==track.x || point.y!==track.y) {
+      const walk=track && !reducedMotion && Math.abs(track.x-point.x)+Math.abs(track.y-point.y)===1;
+      track={x:point.x,y:point.y,from:walk?track.visible:point,start:walk?time:-Infinity};
+      tracks.set(id,track);
+    }
+    const t=reducedMotion?1:Math.min(1,Math.max(0,(time-track.start)/120));
+    if(t<1)moving=true;
+    track.visible=t===1?point:{x:track.from.x+(point.x-track.from.x)*t,y:track.from.y+(point.y-track.from.y)*t};
+    return track.visible;
+  }
+  let objectCache;
   function draw(state, map, time = 0, lastMoveAt = 0, objective = null) {
     latestDrawArgs = [state, map, time, lastMoveAt, objective];
-    resize();
-    const ratio = canvas.width / canvas.getBoundingClientRect().width;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const {width:w,height:h}=resize();
+    if(!w||!h)return;
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    moving=false;
+    if(lastMap!==map||lastActor!==state.player.embodiment){tracks.clear();lastActor=state.player.embodiment;lastMap=map;}
     const actor = state.player.embodiment ? state.hosts[state.player.embodiment] : state.player;
+    const focus=sample(state.player.embodiment??'observer',actor.position,time);
     const fit=Math.min(w/map.width,h/map.height);
     const camera = calculateCamera({ viewportWidth: w, viewportHeight: h, mapWidth: map.width, mapHeight: map.height,
-      tileSize: tile, position: actor.position, zoom: Math.max(Math.min(50,Math.max(34,h/19)),w/map.width,h/map.height)/fit });
+      tileSize: tile, position: focus, zoom: Math.max(Math.min(50,Math.max(34,h/19)),w/map.width,h/map.height)/fit });
+    camera.offsetX=Math.round(camera.offsetX);
+    camera.offsetY=Math.round(camera.offsetY);
     lastCamera=camera;
     const { scale, offsetX: ox, offsetY: oy } = camera;
     const weather = weatherForDate(state.world.date, Math.floor((state.world.clockMinutes ?? 0) / 1440));
     ctx.fillStyle = map.metadata?.canvasGutterColor ?? '#62564b'; ctx.fillRect(0, 0, w, h);
     const background = mapCanvas(map);
     if (background) ctx.drawImage(background, ox, oy, background.width * scale, background.height * scale);
-    drawPetersburgStreetLife(ctx, map.mapId, ox, oy, scale, time, reducedMotion, map.width, weather);
+    drawPetersburgStreetLife(ctx, map.mapId, ox, oy, scale, time, reducedMotion || lightweight, map.width, weather);
     if (map.metadata?.mapClass === 'LITERARY_REALM') {
       ctx.save();
       ctx.fillStyle = '#9a6b3822';
@@ -204,13 +230,24 @@ export function createRenderer(canvas, assets) {
       ctx.restore();
     }
     const objectLayer = map.layers.find(item => item.name === 'Interactions');
-    const visibleObjects = (objectLayer?.objects ?? []).filter(object => objective?.cast
-      ? object.properties?.some(p=>p.name==='displayAsset') && object.type!=='quest-object'
-      : objectIsPresent(object, state, assets.quests));
+    const cacheKey=objective?.cast?map:state;
+    if(objectCache?.key!==cacheKey||objectCache.map!==map){
+      const objects=(objectLayer?.objects ?? []).filter(object=>objective?.cast
+        ? object.properties?.some(p=>p.name==='displayAsset') && object.type!=='quest-object'
+        : objectIsPresent(object,state,assets.quests));
+      const actionable=new Set(objective?.cast?[]:objects.filter(o=>isActionableInteraction(o,state,map,assets.quests)));
+      objectCache={key:cacheKey,map,objects,actionable};
+    }
+    const visibleObjects=objectCache.objects;
     const visibleActors = [...(objective?.cast??hostCards)].filter(card => {
       const host = state.hosts[card.id];
       return host && host.mapId === map.mapId && host.historicalAliveAndPresent !== false;
     });
+    for(const card of visibleActors)if(card.id!==lastActor)sample(card.id,state.hosts[card.id].position,time);
+    if (tracks.size > visibleActors.length + (lastActor ? 0 : 1)) {
+      const present = new Set(visibleActors.map(card => card.id));
+      for (const id of tracks.keys()) if (id !== 'observer' && !present.has(id)) tracks.delete(id);
+    }
     drawE41Scene(ctx, state, map, ox, oy, scale, reducedMotion);
     const procession = state.world.livingEventStates?.E45;
     if (procession?.status === 'ACTIVE' && procession.carriageMapId === map.mapId && procession.carriagePosition) {
@@ -249,12 +286,12 @@ export function createRenderer(canvas, assets) {
           groundY: object.y + (Number(p.displayOffsetY) || 0) + height };
       }),
       ...visibleActors.map((card, index) => ({ kind: 'actor', card, stableOrder: index, depthOrder: 1,
-        groundY: state.hosts[card.id].position.y * tile + tile })),
+          groundY: tracks.get(card.id).visible.y * tile + tile })),
     ]);
     for (const entry of sceneEntries) {
       if (entry.kind === 'object') {
         const { object, properties: p } = entry;
-        if (object.type==='quest-object' && !p.displayAsset && !isActionableInteraction(object,state,map,assets.quests)) continue;
+        if (object.type==='quest-object' && !p.displayAsset && !objectCache.actionable.has(object)) continue;
         if (map.mapId==='nevsky'&&!p.displayAsset&&(object.type==='map-exit'||object.type==='source')){
           if(object.type!=='map-exit'||object.y!==128)drawStreetSign(ctx,ox+object.x*scale,oy+object.y*scale,scale,object);
           continue;
@@ -300,9 +337,10 @@ export function createRenderer(canvas, assets) {
       const sprite = getImage(new URL(`../${atlas.file}`, import.meta.url));
       const active = state.player.embodiment === card.id;
       const frameCount = atlas.framesPerDirection ?? 3, frameWidth = atlas.frameWidth ?? 16, frameHeight = atlas.frameHeight ?? 24;
-      const frame = !reducedMotion && (active||objective?.cast&&host.facing!=='down') && time - lastMoveAt < 360 ? Math.floor(time / 120) % frameCount : 0;
+      const track=tracks.get(card.id);
+      const frame = frameCount > 1 && !reducedMotion && time-track.start<120 ? 1+Math.floor(time/96)%(frameCount-1) : 0;
       const dir = atlas.directionRows?.[host.facing] ?? ({ down: 0, up: 1, left: 2, right: 3 })[host.facing] ?? 0;
-      const px = ox + host.position.x * tile * scale, tileY = oy + host.position.y * tile * scale;
+      const px = Math.round(ox + track.visible.x * tile * scale), tileY = Math.round(oy + track.visible.y * tile * scale);
       const py = Math.max(tileY, oy + 8 * scale);
       drawGroundShadow(ctx, { x: px + 2 * scale, baseY: py + 15 * scale, width: 12, scale, strength: 1.05, elevation: 9 });
       const lift = actorStepLift({ time, lastMoveAt, active, reducedMotion });
@@ -313,7 +351,7 @@ export function createRenderer(canvas, assets) {
     }
     drawArrestOperation(ctx, state, map, ox, oy, scale, time, reducedMotion);
     for (const object of visibleObjects) {
-      if (!isActionableInteraction(object, state, map, assets.quests)) continue;
+      if (!objectCache.actionable.has(object)) continue;
       const x = ox + object.x * scale, y = oy + object.y * scale;
       const focusedTarget = objective?.pinned && objective.target?.mapId === map.mapId;
       const isTarget = focusedTarget && (objective.target.objectId === object.id
@@ -331,7 +369,8 @@ export function createRenderer(canvas, assets) {
           speakers.forEach(speaker => {
             const host = state.hosts[speaker.hostId];
             if (!host || host.mapId !== map.mapId) return;
-            const x = ox + host.position.x * tile * scale, y = oy + host.position.y * tile * scale;
+            const anchor = tracks.get(speaker.hostId)?.visible ?? host.position;
+            const x = ox + anchor.x * tile * scale, y = oy + anchor.y * tile * scale;
             const fontSize = Math.max(9, Math.min(11, 10 * scale));
             const chunks = speaker.lineKo.match(/.{1,13}/gu) ?? [speaker.lineKo], rows = chunks.slice(0, 2);
             ctx.save(); ctx.font = `${fontSize}px 'Noto Serif KR', serif`;
@@ -347,7 +386,7 @@ export function createRenderer(canvas, assets) {
             ctx.restore();
           });
     }
-    const px = ox + actor.position.x * tile * scale, py = oy + actor.position.y * tile * scale;
+    const px = Math.round(ox + focus.x * tile * scale), py = Math.round(oy + focus.y * tile * scale);
     if (!state.player.embodiment) {
       ctx.save();ctx.translate(px,py);ctx.scale(scale,scale);
       ctx.fillStyle='#1c273c77';ctx.beginPath();ctx.ellipse(8,15,7,2,0,0,Math.PI*2);ctx.fill();
@@ -432,7 +471,7 @@ export function createRenderer(canvas, assets) {
     const size=tile*scale;
     if (!objective?.dialogueActive) {
       for(const card of visibleActors){
-        const host=state.hosts[card.id], p=host.position;
+        const p=tracks.get(card.id).visible;
         if(card.id!==state.player.embodiment && !objective?.marks?.some(m=>m.x===p.x&&m.y===p.y) && (objective?.target?.npcId===card.id || Math.abs(p.x-actor.position.x)+Math.abs(p.y-actor.position.y)<=2))
           waymark(ctx,ox+(p.x+.5)*size,oy+(p.y-.62)*size,card.displayNameKo.split(' ')[0]);
       }
@@ -441,7 +480,7 @@ export function createRenderer(canvas, assets) {
       ctx.beginPath();ctx.moveTo(-7,-7);ctx.lineTo(7,-7);ctx.lineTo(0,1);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
     }
     if (objective?.pinned && objective.target?.mapId === map.mapId) {
-      const target = objective.target, x = ox + (target.x + 0.5) * tile * scale;
+      const target = tracks.get(objective.target.npcId)?.visible??objective.target, x = ox + (target.x + 0.5) * tile * scale;
       const y = oy + target.y * tile * scale - 9 * scale;
       if (x < 4 || x > w-4 || y < 4 || y > h-4) {
         const dx=x-w/2,dy=y-h/2;
@@ -459,6 +498,8 @@ export function createRenderer(canvas, assets) {
   }
   return {
     draw,
+    moving:()=>moving,
+    setLightweight(value) { lightweight = value; },
     tileAt(x,y){
       if(!lastCamera)return null;
       const {offsetX,offsetY,scale}=lastCamera;

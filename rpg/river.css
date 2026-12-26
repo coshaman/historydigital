@@ -66,6 +66,12 @@ body .game-shell{width:100%;max-width:none;position:relative;display:block;heigh
 #satchel{width:min(370px,93vw);padding:20px}
 #satchel header{justify-content:space-between;font:20px var(--book);margin-bottom:15px}
 #satchel section{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#satchel .light-option{display:grid;align-items:center;grid-template-columns:28px 1fr;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rim);cursor:pointer}
+#satchel .light-option input{width:18px;height:18px;accent-color:var(--gold);margin:0}
+#satchel .light-option span,#satchel .keys{grid-column:2;font:13px/1.6 var(--sans);color:#cad4d7}
+#satchel .keys{margin:16px 0 0}
+@media(pointer:coarse){#satchel .keys{display:none}}
+.touch-pad [data-move]{touch-action:none;user-select:none;-webkit-touch-callout:none}
 #satchel::backdrop{background:#09162288}
 .game-shell .touch-pad{display:none;left:16px;bottom:16px}
 .game-shell .lower .journal{display:block;position:absolute;bottom:clamp(12px,4vh,40px);width:min(920px,95vw);max-height:calc(100dvh - 105px);height:auto;left:50%;transform:translateX(-50%);padding:18px 26px 22px;z-index:4;overflow:auto;scrollbar-width:thin;border-top:2px solid #d9b271;background:linear-gradient(112deg,#182b39fa,#0f1923fc 80%);box-shadow:0 12px 80px #080c15a8}
@@ -93,7 +99,20 @@ body .game-shell{width:100%;max-width:none;position:relative;display:block;heigh
 .game-shell .journal #dialogue-speaker{float:left;margin:0 22px 12px 0;display:block;text-align:center;width:128px}
 #dialogue-speaker #dialogue-portrait{display:block;width:100%;height:154px;object-fit:cover;border-radius:60px 60px 5px 5px;border:1px solid var(--gold);margin-bottom:8px}
 #dialogue-speaker-name{font:16px var(--book);color:var(--gold)}
-.game-shell .is-talking #headline{visibility:hidden}
+.game-shell .is-talking #headline{display:none}
+.game-shell .is-talking #strip{background:transparent}
+.game-shell .is-talking #line{overflow-wrap:anywhere;word-break:keep-all}
+.game-shell .is-talking #actions>button:not(.quest-dialogue-choice):hover{border-color:var(--gold);background:#324857}
+.game-shell .is-talking #actions .dialogue-input input{font-size:16px;min-height:42px;padding:8px 10px}
+.game-shell .is-talking #actions .dialogue-input input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.game-shell .is-talking #actions .dialogue-input button{white-space:nowrap}
+.game-shell .is-talking #dialogue-history-lines{overflow-wrap:anywhere;line-height:1.6}
+@media(max-height:520px){
+ .game-shell.reading .lower.is-talking .journal{max-height:calc(100dvh - 16px);bottom:8px;z-index:8}
+ .game-shell.reading:has(.lower.is-talking) .topline{visibility:hidden}
+ .game-shell .lower.is-talking .journal #dialogue-speaker{display:flex;width:auto;align-items:center;gap:8px;margin:0 12px 4px 0}
+ .is-talking #dialogue-speaker #dialogue-portrait{height:46px;width:40px;border-radius:4px;margin:0}
+}
 .game-shell .is-talking #line{font-size:19px}
 .game-shell .is-talking #dialogue-history{font:13px var(--sans);margin:0 0 9px;color:#e5be7b}
 .game-shell .dialogue-input{position:static;display:flex;max-width:none;margin:0;gap:6px;background:none}

@@ -32,7 +32,14 @@ import './engine/v47-main-stories.js';
 import './engine/game-state.js';
 const { createInitialState, moveActor, possessHost, possessHostFromRoster, releaseHost, transitionMap, performQuestAction, payRent, saveGame, loadGame, nearTile, knowledgeForHost, recordSourceRead, recordEvidenceRead, captureDialogueStartContext, recordDialogueTurn, recordDiscussionPosition, enterLiteraryRealm, leaveLiteraryRealm, advanceChapter, advanceCampaignDate, advanceWorldTime, resolveEnding, describeHostMoney } = globalThis.V33GameState;
 
-const readJson = async path => (await fetch(path)).json();
+async function fetchRecord(path) {
+  const response=await fetch(path);
+  if(!response.ok)throw new Error('Missing RPG record '+path);
+  return response.json();
+}
+const packLink=document.querySelector('link[rel="preload"][href="rpg/startup.json"]');
+let startupRecords=packLink?await fetchRecord(packLink.href).catch(()=>null):null;
+const readJson = async path => startupRecords?.[path] ?? fetchRecord(path);
 const [street, shop, chancery, courtyard, marketMap, literaryMap, overcoatMap, policeMap, firstQuest, marketPersonalQuests, source, firstIssue, historicalSources, literarySource, overcoatSource, campaign, publicQuest, europeNewsQuest, circleQuest, letterQuest, literaryQuest, overcoatQuest, sceneObservations, aiScenes, learningExam, learningSourceData, lifeTemplates] = await Promise.all([readJson('./rpg/maps/nevsky.json'), readJson('./rpg/maps/printshop.json'), readJson('./rpg/maps/chancery.json'), readJson('./rpg/maps/courtyard.json'), readJson('./rpg/maps/market-quay.json'), readJson('./rpg/maps/dead-souls.json'), readJson('./rpg/maps/overcoat.json'), readJson('./rpg/maps/police-station.json'), readJson('./rpg/quests/printshop-article.json'), Promise.all(['yard-ledger-1847','laundry-wages-1847','bakery-flour-1847','market-prices-1847','porter-load-1847','coach-fare-1847','warehouse-injury-1847','pavel-missing-parcel-1847','household-privacy-1847','midwife-care-cost-1847','apothecary-limits-1847','apprentice-authorship-1847','bookbinder-damage-1847','scribal-copy-1847','inn-debt-rumor-1847','student-circle-risk-1847','teacher-access-cost-1847','household-tutor-offer-1847','market-theft-1847','noble-status-debt-1847','landlady-rent-commons-1847','water-access-queue-1847','fish-storage-time-1847','warehouse-loss-record-1847','servant-private-warning-1847','guard-entry-bribe-1847','carter-delivery-delay-1847','street-vendor-weather-1847','typesetter-speed-censorship-1847','lodging-reading-income-1847','clerk-alexei-life-1-1847','clerk-alexei-life-2-1847','clerk-alexei-life-3-1847','courier-pavel-life-1-1847','courier-pavel-life-2-1847','courier-pavel-life-3-1847','seamstress-anna-life-1-1847','seamstress-anna-life-2-1847','seamstress-anna-life-3-1847','bookseller-lev-life-1-1847','bookseller-lev-life-2-1847','bookseller-lev-life-3-1847'].map(id => readJson(`./rpg/quests/${id}.json`))), readJson('./rpg/data/khor-kalynych-source.json'), readJson('./rpg/data/sovremennik-1847-issue.json'), readJson('./rpg/data/historical-source-packets.json'), readJson('./rpg/data/dead-souls-source.json'), readJson('./rpg/data/overcoat-source.json'), readJson('./rpg/quests/campaign.json'), readJson('./rpg/quests/public-discourse-1848.json'), readJson('./rpg/quests/europe-news-1848.json'), readJson('./rpg/quests/circle-investigation-1849.json'), readJson('./rpg/quests/circle-letter-1849-may.json'), readJson('./rpg/quests/literary-dead-souls.json'), readJson('./rpg/quests/literary-overcoat.json'), readJson('./rpg/data/scene-observations.json'), readJson('./rpg/ai/scenes.json'), readJson('./rpg/data/learning-exam.json'), readJson('./rpg/data/learning-sources.json'), readJson('./rpg/data/life-simulation.json')]);
 const [sourceReaderIndex, caseContextData, discussionQuestData, districtRegistry] = await Promise.all([readJson('./rpg/data/source-reader-index.json'), readJson('./rpg/data/case-contexts.json'), readJson('./rpg/data/discussion-quests.json'), readJson('./rpg/data/city-districts-v36.json')]);
 const historicalEvents = (await readJson('./rpg/data/v38-historical-events.json')).events;
@@ -96,6 +103,7 @@ const laundrySaleChoiceQuest = await readJson('./rpg/quests/laundry-sale-choice-
 const bookbindingOrderChoiceQuest = await readJson('./rpg/quests/bookbinding-order-choice-1847.json');
 const officialProcessionQuest = await readJson('./rpg/quests/v37-official-procession-1847.json');
 const residentArcBundle = await readJson('./rpg/quests/resident-arcs-v36.json');
+startupRecords=null;
 const questList = [...new Map([firstQuest, publicQuest, europeNewsQuest, circleQuest, letterQuest, dostoevskyExecutionQuest, literaryQuest, overcoatQuest, raskolnikovQuest, alyoshaQuest, ...marketPersonalQuests, ...addedPersonalQuests, manuscriptOfferQuest, serfdomReadingQuest, salonDebateQuest, salonInvitationQuest, streetMusicQuest, physiologyReadingQuest, pushkinObituaryQuest, belinskyLetterQuest, officialProcessionQuest, smuggledEditionQuest, canalTrafficResponseQuest, laundrySaleChoiceQuest, bookbindingOrderChoiceQuest, ...v36PersonalQuestFiles, ...socialQuestFiles, ...residentArcBundle.quests, ...v47StoryQuests, ...v47StoryBeatQuests].map(quest => [quest.id, quest])).values()];
 const questsById = new Map(questList.map(item => [item.id, item]));
 const relationHintValues = new Map();
@@ -266,6 +274,61 @@ const hud = createRiverHud({
     hud.hide();
   },
 });
+const lightGraphics = $('#light-graphics');
+lightGraphics.checked = localStorage.getItem('rpg-light-graphics') === 'on';
+renderer.setLightweight(lightGraphics.checked);
+lightGraphics.addEventListener('change', () => {
+  localStorage.setItem('rpg-light-graphics', lightGraphics.checked ? 'on' : 'off');
+  renderer.setLightweight(lightGraphics.checked);
+  requestRender();
+});
+// Use one repeat clock for keyboard and touch in both the city and literary scenes.
+// A slow simulation step must never queue up a burst of additional steps.
+const directions = { arrowup:'up', w:'up', arrowdown:'down', s:'down', arrowleft:'left', a:'left', arrowright:'right', d:'right' };
+let heldMove = null;
+function stopHeldMove() {
+  clearTimeout(heldMove?.timer);
+  heldMove = null;
+}
+function startHeldMove(button, source) {
+  stopHeldMove();
+  const hold = heldMove = { source };
+  function step() {
+    if (hold !== heldMove) return;
+    if (document.hidden || activeDialogueHost || state.endingId || $('dialog[open]') || !$('#learning-screen').hidden ||
+        (hud.open && (river.active() || hold.timer))) return stopHeldMove();
+    const start = performance.now();
+    button.click();
+    hold.timer = setTimeout(step, Math.max(55, (hold.timer ? 145 : 245) - (performance.now() - start)));
+  }
+  step();
+}
+window.addEventListener('keydown', event => {
+  if (ownsKeyboardInput(event) || $('dialog[open]')) return;
+  const direction = directions[event.key.toLowerCase()];
+  if (!direction) { stopHeldMove(); return; }
+  if (activeDialogueHost) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (!event.repeat) startHeldMove($('[data-move="' + direction + '"]'), event.code);
+}, true);
+window.addEventListener('keyup', e => { if (e.code === heldMove?.source) stopHeldMove(); });
+window.addEventListener('blur', stopHeldMove);
+document.addEventListener('visibilitychange', stopHeldMove);
+window.addEventListener('pointerdown', event => {
+  stopHeldMove();
+  const button = event.target.closest?.('[data-move]');
+  if (!button || event.button !== 0) return;
+  button.setPointerCapture(event.pointerId);
+  startHeldMove(button, event.pointerId);
+}, true);
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  window.addEventListener(type, e => { if (heldMove?.source === e.pointerId) stopHeldMove(); }, true);
+}
+window.addEventListener('click', event => {
+  // Pointer presses already moved on pointerdown. Keep keyboard and synthetic clicks.
+  if (event.detail && event.target.closest?.('[data-move]')) event.stopImmediatePropagation();
+}, true);
 const river=riverPlay({getState:()=>state,maps,cards,renderer,hud,requestRender,
   save(){localStorage.setItem('v33-rpg-save',saveGame(state));$('#load').disabled=false;},
   refresh(){updateHud();requestRender();},
@@ -462,11 +525,14 @@ function classifyTypedResponse(input) {
 const relationLabels = { editorial_office: '편집부', workshop: '작업장 동료', source_readers: '출처를 확인하는 독자', postal_route: '우편 경로', local_readers: '가게의 독자들', office_supervisor: '상급자', archive_keeper: '문서 담당자', market_nadezhda: '나데즈다와', baker_fyodor: '표도르와', landlady_polina: '폴리나와' };
 function render(now) {
   renderFrame = null;
-  const map = currentMap();
+  if(document.hidden || state.endingId || !$('#learning-screen').hidden)return;
+  const map = river.active()?maps[river.current().map]:currentMap();
   if(river.active())river.draw(now);
   else renderer.draw(state, map, now, lastMoveAt, { ...missionGuidance, pinned: destinationPinned, marks:river.offers(), dialogueActive: Boolean(activeDialogueHost) });
-  const animate = renderer.needsAmbientFrames(map) && document.visibilityState !== 'hidden';
-  if (now - lastMoveAt < 360 || animate) renderTimer = window.setTimeout(() => { renderTimer = null; requestRender(); }, animate ? 80 : 40);
+  if(renderer.moving())requestRender();
+  else if(renderer.needsAmbientFrames(map))renderTimer=window.setTimeout(()=>{
+    renderTimer=null;requestRender();
+  },hud.open||document.querySelector('dialog[open]')?180:lightGraphics.checked?110:32);
 }
 function requestRender() {
   if (renderTimer !== null) { window.clearTimeout(renderTimer); renderTimer = null; }
@@ -646,6 +712,13 @@ function updateHud() {
     $('#mission-pin').disabled = true;
   } else if (focusedV47Quest && !inLiteraryScene && !state.player.civic?.custody?.active) {
     missionGuidance = resolveQuestGuidance({ state, quests: [focusedV47Quest], maps, hostCards: cards });
+    if (missionGuidance.taskType === 'COMPLETE' && storyEntry?.status === 'READY' &&
+        storyEntry.currentQuestId === focusedV47Quest.id && state.quests[focusedV47Quest.id]?.status !== 'resolved') {
+      // No task for the current resident does not mean the whole episode is over.
+      missionGuidance = { ...missionGuidance, questTitleKo: focusedV47Quest.titleKo,
+        actionKo: '‘역사 현장’에서 이 이야기를 열고 참여할 인물을 고르세요.',
+        reasonKo: focusedV47Quest.objectiveKo ?? '', howKo: '다른 일을 하려면 위쪽의 ‘의뢰’를 누르세요.', placeKo: '' };
+    }
     if (missionGuidance.taskType === 'WAIT' && focusedV47Quest.date > state.world.date) {
       const [year, month, day] = focusedV47Quest.date.split('-').map(Number);
       const dateLabel = year !== Number(state.world.date.slice(0, 4)) ? `${year}년 ${month}월 ${day}일` : `${month}월 ${day}일`;
@@ -1009,103 +1082,106 @@ function updateHud() {
   $('#journal-completed').textContent = missionGuidance.progress?.totalSteps ? `이 사건 진행 · ${missionGuidance.progress.completedSteps} / ${missionGuidance.progress.totalSteps} 완료` : '';
   $('#journal-pin').disabled = !missionGuidance.target;
   $('#journal-pin').textContent = destinationPinned ? '목적지 표시 중' : '목적지 표시';
-  const fill = (selector, rows, tag = 'li') => { const list = $(selector); list.replaceChildren(...rows.map(value => { const item = document.createElement(tag); item.textContent = value; return item; })); };
-  for (const selector of ['#journal-inventory','#journal-skills','#journal-relations','#journal-sources','#journal-memory','#journal-history','#journal-perspective-notes','#journal-today-goals']) $(selector).replaceChildren();
-  if (host) {
-    const live = state.hosts[host.id], known = host.secretKnowledge.filter(item => live.privateKnowledgeIds.includes(item.id)).map(item => item.summaryKo);
-    const goalList = $('#journal-today-goals');
-    for (const goal of host.todayGoals ?? []) {
-      const item = document.createElement('li'), title = document.createElement('strong'), body = document.createElement('span');
-      title.textContent = `${goal.titleKo} · `; body.textContent = goal.textKo; item.append(title, body); goalList.append(item);
+  if ($('#quest-journal').open) updateJournalLists();
+  function updateJournalLists() {
+    const fill = (selector, rows, tag = 'li') => { const list = $(selector); list.replaceChildren(...rows.map(value => { const item = document.createElement(tag); item.textContent = value; return item; })); };
+    for (const selector of ['#journal-inventory','#journal-skills','#journal-relations','#journal-sources','#journal-memory','#journal-history','#journal-perspective-notes','#journal-today-goals']) $(selector).replaceChildren();
+    if (host) {
+      const live = state.hosts[host.id], known = host.secretKnowledge.filter(item => live.privateKnowledgeIds.includes(item.id)).map(item => item.summaryKo);
+      const goalList = $('#journal-today-goals');
+      for (const goal of host.todayGoals ?? []) {
+        const item = document.createElement('li'), title = document.createElement('strong'), body = document.createElement('span');
+        title.textContent = `${goal.titleKo} · `; body.textContent = goal.textKo; item.append(title, body); goalList.append(item);
+      }
+      for (const goal of live.personalGoals ?? []) {
+        const item=document.createElement('li'),title=document.createElement('strong'),body=document.createElement('span'),progress=live.personalGoalProgress?.[goal.id]?.status==='SATISFIED'?'확인됨':'이어가는 중';
+        title.textContent=`${goal.kind==='STORY'?'개인 임무':'삶의 방향'} · ${goal.titleKo} · ${progress} · `;body.textContent=goal.descriptionKo;item.append(title,body);
+        if(progress!=='확인됨'&&goal.fallbackKo){const fallback=document.createElement('small');fallback.textContent=` ${goal.fallbackKo}`;item.append(fallback);}
+        goalList.append(item);
+      }
+      const v47Stories = state.world.v47?.stories ?? {};
+      for (const [storyId, story] of Object.entries(v47Stories)) {
+        if (!story.currentEventId || !['ACTIVE', 'AFTERMATH'].includes(story.status)) continue;
+        const event = state.world.v47?.events?.[story.currentEventId];
+        if (!event || event.status !== 'ACTIVE') continue;
+        const item = document.createElement('li'), title = document.createElement('strong'), body = document.createElement('span');
+        title.textContent = `${event.titleKo ?? story.titleKo} · `;
+        const location = event.mapId ? maps[event.mapId]?.metadata?.displayNameKo : null;
+        body.textContent = ({
+          MAIN01_PERMISSION: '인쇄 허가가 난 연감의 다음 작업을 확인한다.',
+          MAIN01_DISTRIBUTION_BAN: '배포를 멈추고 인쇄소와 서점의 사람들을 살핀다.',
+          MAIN01_SUBSCRIBER_REPLY: '편집부의 구독자 답신을 읽을 수 있다.',
+          MAIN03_BELINSKY_LETTER_READING: '모임에서 편지를 읽은 사람들의 이야기를 듣는다.',
+          MAIN03_PETRASHEVSKY_ARREST: '새벽의 체포 작전이 시작됐다. 가까운 사람과 현장을 확인한다.',
+          MAIN03_SEMENOVSKY_CONCLUSION: '광장에 선 사람들의 마지막 순간을 확인한다.',
+          MAIN05_CHOLERA_SCENE_OPEN: '여관과 시장에서 환자와 급수 사정을 살핀다.',
+        })[event.id] ?? event.objectiveKo ?? '현장의 변화를 살핀다.';
+        if (location) body.textContent = `${body.textContent} · ${location}`;
+        item.append(title, body); goalList.append(item);
+      }
+      if (live.knownEvidenceIds.includes(source.sourceId)) known.push('투르게네프 「호리와 칼리니치」 원문');
+      for (const record of historicalSources.records) if (live.knownEvidenceIds.includes(record.sourceId)) known.push(`${record.documentDate} · ${record.titleKo}`);
+      for (const id of live.knownEvidenceIds) {
+        const clue = sceneObservations.entries[id];
+        if (clue) known.push(clue.titleKo);
+      }
+      const visibleInventory = live.inventory.map(item => publishedIssueLabel(state, item) ?? CITY_PRODUCTS.find(product => product.id === item)?.titleKo ?? item);
+      $('#journal-inventory').append(...(visibleInventory.length ? visibleInventory : ['따로 기록된 물건이 없습니다.']).map(value => { const li=document.createElement('li');li.textContent=value;return li; }));
+      const skillLabels = { basicReading: '기초 읽기' };
+      const visibleSkills = Object.entries(live.skills ?? {}).map(([id, level]) => `${skillLabels[id] ?? id} · ${level} / 5`);
+      $('#journal-skills').append(...(visibleSkills.length ? visibleSkills : ['따로 기록된 기술이 없습니다.']).map(value => { const li=document.createElement('li');li.textContent=value;return li; }));
+      renderJournalRelations();
+      fill('#journal-sources', known.length ? known : ['이 몸으로 확인한 자료와 단서가 없습니다.']);
     }
-    for (const goal of live.personalGoals ?? []) {
-      const item=document.createElement('li'),title=document.createElement('strong'),body=document.createElement('span'),progress=live.personalGoalProgress?.[goal.id]?.status==='SATISFIED'?'확인됨':'이어가는 중';
-      title.textContent=`${goal.kind==='STORY'?'개인 임무':'삶의 방향'} · ${goal.titleKo} · ${progress} · `;body.textContent=goal.descriptionKo;item.append(title,body);
-      if(progress!=='확인됨'&&goal.fallbackKo){const fallback=document.createElement('small');fallback.textContent=` ${goal.fallbackKo}`;item.append(fallback);}
-      goalList.append(item);
+    if (!host) fill('#journal-inventory', ['따로 기록된 물건이 없습니다.']);
+    const remembered = [];
+    for (const memory of state.player.observerMemory ?? []) {
+      const name = cards.find(item => item.id === memory.hostId)?.displayNameKo ?? '한 사람';
+      for (const id of memory.evidenceIds ?? []) {
+        const record = sourceRecords.get(id), clue = sceneObservations.entries[id];
+        remembered.push(`${memory.date} · ${name} · ${record?.titleKo ?? clue?.titleKo ?? id}`);
+      }
+      for (const rumor of memory.rumors ?? []) remembered.push(`${memory.date} · ${name} · 시장 소문 · ${({ UNVERIFIED: '확인 전', CHECKED: '확인함', CORRECTED: '바로잡음' })[rumor.status] ?? rumor.status}`);
+      for (const report of memory.eventReports ?? []) remembered.push(`${report.date} · ${name} · ${report.summaryKo}`);
     }
-    const v47Stories = state.world.v47?.stories ?? {};
-    for (const [storyId, story] of Object.entries(v47Stories)) {
-      if (!story.currentEventId || !['ACTIVE', 'AFTERMATH'].includes(story.status)) continue;
-      const event = state.world.v47?.events?.[story.currentEventId];
-      if (!event || event.status !== 'ACTIVE') continue;
-      const item = document.createElement('li'), title = document.createElement('strong'), body = document.createElement('span');
-      title.textContent = `${event.titleKo ?? story.titleKo} · `;
-      const location = event.mapId ? maps[event.mapId]?.metadata?.displayNameKo : null;
-      body.textContent = ({
-        MAIN01_PERMISSION: '인쇄 허가가 난 연감의 다음 작업을 확인한다.',
-        MAIN01_DISTRIBUTION_BAN: '배포를 멈추고 인쇄소와 서점의 사람들을 살핀다.',
-        MAIN01_SUBSCRIBER_REPLY: '편집부의 구독자 답신을 읽을 수 있다.',
-        MAIN03_BELINSKY_LETTER_READING: '모임에서 편지를 읽은 사람들의 이야기를 듣는다.',
-        MAIN03_PETRASHEVSKY_ARREST: '새벽의 체포 작전이 시작됐다. 가까운 사람과 현장을 확인한다.',
-        MAIN03_SEMENOVSKY_CONCLUSION: '광장에 선 사람들의 마지막 순간을 확인한다.',
-        MAIN05_CHOLERA_SCENE_OPEN: '여관과 시장에서 환자와 급수 사정을 살핀다.',
-      })[event.id] ?? event.objectiveKo ?? '현장의 변화를 살핀다.';
-      if (location) body.textContent = `${body.textContent} · ${location}`;
-      item.append(title, body); goalList.append(item);
-    }
-    if (live.knownEvidenceIds.includes(source.sourceId)) known.push('투르게네프 「호리와 칼리니치」 원문');
-    for (const record of historicalSources.records) if (live.knownEvidenceIds.includes(record.sourceId)) known.push(`${record.documentDate} · ${record.titleKo}`);
-    for (const id of live.knownEvidenceIds) {
-      const clue = sceneObservations.entries[id];
-      if (clue) known.push(clue.titleKo);
-    }
-    const visibleInventory = live.inventory.map(item => publishedIssueLabel(state, item) ?? CITY_PRODUCTS.find(product => product.id === item)?.titleKo ?? item);
-    $('#journal-inventory').append(...(visibleInventory.length ? visibleInventory : ['따로 기록된 물건이 없습니다.']).map(value => { const li=document.createElement('li');li.textContent=value;return li; }));
-    const skillLabels = { basicReading: '기초 읽기' };
-    const visibleSkills = Object.entries(live.skills ?? {}).map(([id, level]) => `${skillLabels[id] ?? id} · ${level} / 5`);
-    $('#journal-skills').append(...(visibleSkills.length ? visibleSkills : ['따로 기록된 기술이 없습니다.']).map(value => { const li=document.createElement('li');li.textContent=value;return li; }));
-    renderJournalRelations();
-    fill('#journal-sources', known.length ? known : ['이 몸으로 확인한 자료와 단서가 없습니다.']);
-  }
-  if (!host) fill('#journal-inventory', ['따로 기록된 물건이 없습니다.']);
-  const remembered = [];
-  for (const memory of state.player.observerMemory ?? []) {
-    const name = cards.find(item => item.id === memory.hostId)?.displayNameKo ?? '한 사람';
-    for (const id of memory.evidenceIds ?? []) {
-      const record = sourceRecords.get(id), clue = sceneObservations.entries[id];
-      remembered.push(`${memory.date} · ${name} · ${record?.titleKo ?? clue?.titleKo ?? id}`);
-    }
-    for (const rumor of memory.rumors ?? []) remembered.push(`${memory.date} · ${name} · 시장 소문 · ${({ UNVERIFIED: '확인 전', CHECKED: '확인함', CORRECTED: '바로잡음' })[rumor.status] ?? rumor.status}`);
-    for (const report of memory.eventReports ?? []) remembered.push(`${report.date} · ${name} · ${report.summaryKo}`);
-  }
-  fill('#journal-memory', remembered.length ? remembered : ['아직 기억해 둔 자료가 없습니다.']);
-  const dialogueGrowth = state.player.dialogueGrowth ?? { insight: 0, aiReplies: 0, perspectiveNotes: [] };
-  const reflectionRows = (dialogueGrowth.perspectiveNotes ?? []).map(note => {
-    const quest = discussionQuestById.get(note.discussionId), hostCard = cards.find(item => item.id === note.hostId);
-    return `${note.date} · ${quest?.titleKo ?? '대화에서 얻은 관점'} · ${hostCard?.displayNameKo ?? '대화 상대'}${note.answerKo ? `: ${note.answerKo}` : '의 시각'}`;
-  });
-  for (const note of dialogueGrowth.comparisonNotes ?? []) {
-    const quest = discussionQuestById.get(note.discussionId);
-    const names = note.hostIds.map(id => cards.find(item => item.id === id)?.displayNameKo).filter(Boolean);
-    reflectionRows.push(`${note.date} · 대조 메모: ${note.titleKo} · ${names.join(' ↔ ')}`);
-  }
-  for (const note of dialogueGrowth.playerPositions ?? []) reflectionRows.push(`${note.date} · 내 입장: ${note.titleKo} · ${note.labelKo}`);
-  fill('#journal-perspective-notes', reflectionRows.length ? reflectionRows : ['사건이나 생각에 관한 질문을 AI와 나누면 이곳에 관점 메모와 통찰이 쌓입니다.']);
-  const logs = recentJournalEntries(state.ledger).map(entry => {
-    if (entry.eventType === 'V47_WORLD_EVENT') {
-      const storyName = ({ MAIN01: '금지된 삽화 연감', MAIN03: '금요일의 문이 닫히는 날', MAIN05: '물을 마시는 도시' })[entry.storyId] ?? '도시의 사건';
-      const stageName = ({ PERMISSION_RECORDED: '인쇄 허가', NEWS_REACHES_CITY: '유럽 소식이 도착함', WATER_NOTICE: '여관에서 환자가 생김',
-        DISTRIBUTION_BANNED: '배포 금지 명령', SUBSCRIBER_REPLY_AVAILABLE: '구독자 답신 도착', LETTER_IN_CIRCULATION: '편지 낭독',
-        ARREST_OPERATION: '체포 작전', SENTENCE_COMMUTED: '광장의 선고와 감형' })[entry.stage] ?? '새 소식';
-      return `${entry.date} · ${storyName} · ${stageName}`;
-    }
-    if (entry.eventType === 'DIALOGUE_TURN') return `${entry.date} · ${entry.discussionId ? `견해 질문 · ${discussionQuestById.get(entry.discussionId)?.titleKo ?? '주제 대화'}` : `${cards.find(item=>item.id===entry.hostId)?.displayNameKo ?? '대화'}와 이야기함`}`;
-    if (entry.eventType === 'HISTORICAL_ACTION' || entry.eventType === 'LITERARY_ACTION') { const q=questsById.get(entry.questId), a=q?.actions.find(item=>item.id===entry.actionId); const fare=entry.livingEvents?.find(event=>event.catalogIdSpace==='V37_EVENT_CATALOG_45'&&event.catalogEventId==='E10'); const fareLabel=({FARE_ACCEPTED_WITH_INSPECTION:'마차 운임 · 점검 뒤 제한 운행',FARE_ACCEPTED_WITH_RISK_DISCLOSED:'마차 운임 · 위험을 알리고 운행',FARE_DECLINED_FOR_REPAIR:'마차 운임 · 수리를 위해 운행 연기'})[fare?.stage]; return `${entry.date} · ${fareLabel ? `${fareLabel} · ` : ''}${a?.labelKo ?? '문서에 선택을 남김'}`; }
-    if (entry.eventType === 'READ_SOURCE') return `${entry.date} · 자료를 읽음`;
-    if (entry.eventType === 'OBSERVE_EVIDENCE') return `${entry.date} · 현장의 흔적을 살펴봄`;
-    const civicReaction = formatCivicReaction(entry, {
-      productName: productId => CITY_PRODUCTS.find(product => product.id === productId)?.titleKo ?? '물건',
-      storyName: storyId => NEWSPAPER_STORIES.find(story => story.id === storyId)?.titleKo ?? storyId,
-      residentName: hostId => cards.find(item => item.id === hostId)?.displayNameKo ?? '주민',
+    fill('#journal-memory', remembered.length ? remembered : ['아직 기억해 둔 자료가 없습니다.']);
+    const dialogueGrowth = state.player.dialogueGrowth ?? { insight: 0, aiReplies: 0, perspectiveNotes: [] };
+    const reflectionRows = (dialogueGrowth.perspectiveNotes ?? []).map(note => {
+      const quest = discussionQuestById.get(note.discussionId), hostCard = cards.find(item => item.id === note.hostId);
+      return `${note.date} · ${quest?.titleKo ?? '대화에서 얻은 관점'} · ${hostCard?.displayNameKo ?? '대화 상대'}${note.answerKo ? `: ${note.answerKo}` : '의 시각'}`;
     });
-    if (civicReaction) return civicReaction;
-    if (entry.eventType === 'SUSPICIOUS_ACT' || entry.eventType === 'POLICE_CUSTODY' || entry.eventType === 'POLICE_RELEASE') return `${entry.date} · ${entry.eventType === 'SUSPICIOUS_ACT' ? '수상한 행동 기록' : entry.eventType === 'POLICE_CUSTODY' ? '경찰 접수·연행' : '경찰 접수실 석방'}`;
-    return null;
-  }).filter(Boolean);
-  const cityReactions = formatObservedNpcReactions(state.ledger, cards).slice(-12).reverse();
-  logs.unshift(...cityReactions);
-  fill('#journal-history', logs.length ? logs : ['아직 남긴 기록이 없습니다.'], 'li');
+    for (const note of dialogueGrowth.comparisonNotes ?? []) {
+      const quest = discussionQuestById.get(note.discussionId);
+      const names = note.hostIds.map(id => cards.find(item => item.id === id)?.displayNameKo).filter(Boolean);
+      reflectionRows.push(`${note.date} · 대조 메모: ${note.titleKo} · ${names.join(' ↔ ')}`);
+    }
+    for (const note of dialogueGrowth.playerPositions ?? []) reflectionRows.push(`${note.date} · 내 입장: ${note.titleKo} · ${note.labelKo}`);
+    fill('#journal-perspective-notes', reflectionRows.length ? reflectionRows : ['사건이나 생각에 관한 질문을 AI와 나누면 이곳에 관점 메모와 통찰이 쌓입니다.']);
+    const logs = recentJournalEntries(state.ledger).map(entry => {
+      if (entry.eventType === 'V47_WORLD_EVENT') {
+        const storyName = ({ MAIN01: '금지된 삽화 연감', MAIN03: '금요일의 문이 닫히는 날', MAIN05: '물을 마시는 도시' })[entry.storyId] ?? '도시의 사건';
+        const stageName = ({ PERMISSION_RECORDED: '인쇄 허가', NEWS_REACHES_CITY: '유럽 소식이 도착함', WATER_NOTICE: '여관에서 환자가 생김',
+          DISTRIBUTION_BANNED: '배포 금지 명령', SUBSCRIBER_REPLY_AVAILABLE: '구독자 답신 도착', LETTER_IN_CIRCULATION: '편지 낭독',
+          ARREST_OPERATION: '체포 작전', SENTENCE_COMMUTED: '광장의 선고와 감형' })[entry.stage] ?? '새 소식';
+        return `${entry.date} · ${storyName} · ${stageName}`;
+      }
+      if (entry.eventType === 'DIALOGUE_TURN') return `${entry.date} · ${entry.discussionId ? `견해 질문 · ${discussionQuestById.get(entry.discussionId)?.titleKo ?? '주제 대화'}` : `${cards.find(item=>item.id===entry.hostId)?.displayNameKo ?? '대화'}와 이야기함`}`;
+      if (entry.eventType === 'HISTORICAL_ACTION' || entry.eventType === 'LITERARY_ACTION') { const q=questsById.get(entry.questId), a=q?.actions.find(item=>item.id===entry.actionId); const fare=entry.livingEvents?.find(event=>event.catalogIdSpace==='V37_EVENT_CATALOG_45'&&event.catalogEventId==='E10'); const fareLabel=({FARE_ACCEPTED_WITH_INSPECTION:'마차 운임 · 점검 뒤 제한 운행',FARE_ACCEPTED_WITH_RISK_DISCLOSED:'마차 운임 · 위험을 알리고 운행',FARE_DECLINED_FOR_REPAIR:'마차 운임 · 수리를 위해 운행 연기'})[fare?.stage]; return `${entry.date} · ${fareLabel ? `${fareLabel} · ` : ''}${a?.labelKo ?? '문서에 선택을 남김'}`; }
+      if (entry.eventType === 'READ_SOURCE') return `${entry.date} · 자료를 읽음`;
+      if (entry.eventType === 'OBSERVE_EVIDENCE') return `${entry.date} · 현장의 흔적을 살펴봄`;
+      const civicReaction = formatCivicReaction(entry, {
+        productName: productId => CITY_PRODUCTS.find(product => product.id === productId)?.titleKo ?? '물건',
+        storyName: storyId => NEWSPAPER_STORIES.find(story => story.id === storyId)?.titleKo ?? storyId,
+        residentName: hostId => cards.find(item => item.id === hostId)?.displayNameKo ?? '주민',
+      });
+      if (civicReaction) return civicReaction;
+      if (entry.eventType === 'SUSPICIOUS_ACT' || entry.eventType === 'POLICE_CUSTODY' || entry.eventType === 'POLICE_RELEASE') return `${entry.date} · ${entry.eventType === 'SUSPICIOUS_ACT' ? '수상한 행동 기록' : entry.eventType === 'POLICE_CUSTODY' ? '경찰 접수·연행' : '경찰 접수실 석방'}`;
+      return null;
+    }).filter(Boolean);
+    const cityReactions = formatObservedNpcReactions(state.ledger, cards).slice(-12).reverse();
+    logs.unshift(...cityReactions);
+    fill('#journal-history', logs.length ? logs : ['아직 남긴 기록이 없습니다.'], 'li');
+  }
   updateTutorial();
   const job=river.offers().find(j=>nearTile(actor().position,j,2));
   $('#nearby-job').hidden=!job;
@@ -1175,7 +1251,7 @@ function renderJournalRelations() {
 }
 function openJournal() {
   journalReturnFocus = document.activeElement;
-  setJournalTab('goal'); $('#quest-journal').showModal(); $('#journal-close').focus();
+  $('#quest-journal').showModal(); updateHud(); setJournalTab('goal'); $('#journal-close').focus();
   tutorialAdvance('journalOpen');
 }
 function closeJournal() {
@@ -2892,10 +2968,11 @@ function toggleGuidedWalk(point=null,arrive=null) {
       sayRecord(route.status === 'ARRIVED' ? '도착했습니다. E 또는 살펴보기를 누르세요.' : '여기서 멈췄습니다. 목표와 주변 길을 확인하세요.');
       return;
     }
+    const started=performance.now();
     const result = moveActor(state, route.direction, currentMap(), maps);
     if (!result.moved) { stopGuidedWalk(); updateHud(); sayRecord('길이 막혀 멈췄습니다. 주변을 살펴보세요.'); return; }
     walk.steps++; setState(result.state); tutorialAdvance('move'); lastMoveAt = performance.now();
-    walk.timer = setTimeout(step, 160);
+    walk.timer = setTimeout(step, Math.max(45,142-(performance.now()-started)));
   };
   step();
 }
@@ -3022,6 +3099,28 @@ function showConversation(card, promptText, replies, statusText = '') {
   $('.journal').scrollTop = 0;
   sayRecord(statusText || (hasLiveDialogue(activeDialogueKey) ? '직접 말하거나 준비된 대답을 고르세요.' : 'AI 연결이 필요합니다. 설정에서 연결 상태를 확인하세요.'));
 }
+// A player may send a line while the opening handshake is still in flight.
+// Share that request, and never let a late result mutate a reopened dialogue.
+let openingSession;
+function connectDialogue(key, generation, card, actorCard) {
+  if (openingSession?.generation === generation && openingSession.key === key) return openingSession.ready;
+  const controller = new AbortController();
+  activeDialogueController = controller;
+  const timer = setTimeout(() => controller.abort(), 8000);
+  const ready = openDialogueSession(card, actorCard, controller.signal).then(session => {
+    if (generation === dialogueGeneration && key === activeDialogueKey) {
+      dialogueSessions.set(key, session);
+      sessionStorage.setItem(dialogueStorageKey(key), session.token);
+    }
+    return session;
+  }).finally(() => {
+    clearTimeout(timer);
+    if (activeDialogueController === controller) activeDialogueController = null;
+    if (openingSession?.ready === ready) openingSession = null;
+  });
+  openingSession = { generation, key, ready };
+  return ready;
+}
 async function startConversation(card) {
   const actorCard = cards.find(item => item.id === state.player.embodiment);
   if (!actorCard || !nearbyConversationPartner(card.id) || activeDialogueHost) { sayRecord('말을 건넬 사람이 가까이 있지 않다.'); return; }
@@ -3037,7 +3136,7 @@ async function startConversation(card) {
   dialogueRequestPending = false;
   activeDialogueHost = card.id; activeDialogueKey = key; updateHud();
   tutorialAdvance('talk');
-  let session = dialogueSessions.get(key), sessionFailure = '';
+  let session = dialogueSessions.get(key);
   if (session && dialogueSessionNeedsReconnect(session)) {
     dialogueSessions.delete(key);
     sessionStorage.removeItem(dialogueStorageKey(key));
@@ -3045,14 +3144,16 @@ async function startConversation(card) {
   }
   // Let the player hear about the resident's day before offering abstract
   // questions. The authored issue prompts appear after the first AI exchange.
-  const remaining = ['오늘은 무슨 일로 바쁘세요?', '요즘 지내는 이야기를 들려주세요.', '잠깐 이야기 나눠도 될까요?'];
+  const remaining = ['오늘은 무슨 일로 바쁘세요?', '요새 이 근처에 무슨 소식 없습니까?', '잠깐 이야기 나눠도 될까요?'];
   const queuedPrompt = queuedDiscussionInquiry?.hostId === card.id ? queuedDiscussionInquiry.promptKo : null;
   const localTopics = residentServiceTopics(cityServices, card.id, state.world.date).map(topic => topic.questionKo);
-  const starterReplies = [queuedPrompt, remaining[0], ...localTopics, ...remaining.slice(1)].filter(Boolean).slice(0, 3);
-  dialogueCurrentLines.set(key, contextualOpening(card.id, actorCard.id));
-  showConversation(card, dialogueCurrentLines.get(key), starterReplies, queuedPrompt
-    ? '퀘스트 질문이 준비됐습니다. 이 질문을 고르거나 같은 쟁점을 직접 물어보세요.'
-    : '선택지는 빠른 대답입니다. 직접 입력해도 됩니다.');
+  const openingReply = {
+    street_vendor_matryona: '아, 미안합니다. 이쪽에 서면 되겠습니까?',
+    bookseller_lev: '오늘 들어온 책 중에 권할 만한 게 있습니까?',
+    seamstress_anna: '바느질은 계속하세요. 오늘 안에 다 마치셔야 합니까?',
+  }[card.id];
+  const starterReplies = [...new Set([queuedPrompt, openingReply, ...localTopics.slice(0, 2), ...remaining].filter(Boolean))].slice(0, 3);
+  dialogueCurrentLines.set(key, contextualOpening(card.id, actorCard.id, state.world.date));
   const fixedStoryDialogue = main01FixedDialogue(card.id);
   if (fixedStoryDialogue?.locked) {
     dialogueCurrentLines.set(key, fixedStoryDialogue.track.openingKo);
@@ -3060,27 +3161,16 @@ async function startConversation(card) {
       '이 장면의 세 가지 대화를 먼저 이어가세요.');
     return;
   }
-  if (!session) {
-    const controller = new AbortController(); activeDialogueController = controller;
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const saved = sessionStorage.getItem(dialogueStorageKey(key));
-      if (saved) session = { token: saved, mode: 'AI' };
-      else {
-        session = await openDialogueSession(card, actorCard, controller.signal);
-        sessionStorage.setItem(dialogueStorageKey(key), session.token);
-      }
-      if (dialogueGeneration !== generation || activeDialogueKey !== key) return;
-      dialogueSessions.set(key, session);
-    } catch (error) { recordApiFailure('/api/rpg/session/start', error); session = null; sessionFailure = dialogueApiFailure(error); }
-    finally { clearTimeout(timer); if (activeDialogueController === controller) activeDialogueController = null; }
-    if (activeDialogueHost !== card.id || activeDialogueKey !== key || dialogueGeneration !== generation) return;
+  showConversation(card, dialogueCurrentLines.get(key), starterReplies, queuedPrompt ? '첫 번째 질문으로 의뢰를 이어갈 수 있습니다.' : '');
+  if (session) return;
+  const saved = sessionStorage.getItem(dialogueStorageKey(key));
+  if (saved) { dialogueSessions.set(key, { token: saved, mode: 'AI' }); return; }
+  try { await connectDialogue(key, generation, card, actorCard); }
+  catch (error) {
+    if (dialogueGeneration !== generation || activeDialogueKey !== key || dialogueRequestPending) return;
+    recordApiFailure('/api/rpg/session/start', error);
+    hud.notice('연결 지연 · 말을 보내면 다시 연결합니다.');
   }
-
-  showConversation(card, dialogueCurrentLines.get(key), starterReplies,
-    sessionFailure ? `AI 연결 실패 · ${sessionFailure}` : hasLiveDialogue(key)
-      ? queuedPrompt ? '준비한 질문을 골라 답을 들으세요. 대화가 기록되면 다음 인물과 질문을 수첩에 표시합니다.' : '첫마디는 장면용 대사입니다. 아래에서 질문을 고르거나 직접 말하면 AI 생성 답변을 표시합니다.'
-      : 'AI 답변 대기 · 인물에게 질문을 보내면 서버에서 답변을 생성합니다.');
 }
 async function sendHistoricalConversation(card, playerText) {
   const key = activeDialogueKey, scene = historicalSceneForState(), actorId = card.id.split(':').at(-1);
@@ -3139,12 +3229,11 @@ async function sendHistoricalConversation(card, playerText) {
     dialogueCurrentLines.set(key, answer);
     dialogueRequestPending = false;
     showConversation(card, answer, [], '');
-    $('.journal').scrollTop = $('.journal').scrollHeight;
   } catch (error) {
     if (activeDialogueHost !== card.id || activeDialogueKey !== key || dialogueGeneration !== generation) return;
     recordApiFailure('/api/rpg/dialogue', error);
     const label = error?.apiCode ? providerFailureLabel(error.apiCode) : dialogueApiFailure(error);
-    dialogueCurrentLines.set(key, '이번 질문에 대한 생성 답변을 받지 못했습니다. 연결을 확인한 뒤 같은 질문을 다시 보낼 수 있습니다.');
+    dialogueCurrentLines.set(key, '답을 받지 못했습니다. ‘AI 다시 연결’을 누르면 같은 말을 다시 보냅니다.');
     dialogueRequestPending = false;
     showConversation(card, dialogueCurrentLines.get(key), [], `AI 응답 생성 실패 · ${label}`);
   } finally {
@@ -3175,23 +3264,24 @@ async function sendConversation(card, playerText, replyId = null) {
   dialogueFailedQuestions.set(key, playerText);
   dialogueTranscripts.set(key, lines.slice(-24));
   let session = dialogueSessions.get(key); const hadExistingSession = hasLiveDialogue(key); let turn = null, generationFailure = '';
+  dialogueRequestPending = true;
+  dialogueCurrentLines.set(key, '…');
+  showConversation(card, '…', [], '');
   if (!hasLiveDialogue(key)) {
-    const controller = new AbortController(); activeDialogueController = controller;
-    const timer = setTimeout(() => controller.abort(), 7000);
     try {
-      session = await openDialogueSession(card, actorCard, controller.signal);
-      dialogueSessions.set(key, session); sessionStorage.setItem(dialogueStorageKey(key), session.token);
-    } catch (error) { recordApiFailure('/api/rpg/session/start', error); generationFailure = `AI 연결 실패 · ${dialogueApiFailure(error)}`; }
-    finally { clearTimeout(timer); if (activeDialogueController === controller) activeDialogueController = null; }
+      session = await connectDialogue(key, generation, card, actorCard);
+    } catch (error) {
+      if (dialogueGeneration !== generation) return;
+      recordApiFailure('/api/rpg/session/start', error);
+      generationFailure = `AI 연결 실패 · ${dialogueApiFailure(error)}`;
+      dialogueRequestPending = false;
+    }
     if (activeDialogueHost !== card.id || activeDialogueKey !== key || dialogueGeneration !== generation) return;
   }
   if (hasLiveDialogue(key)) {
-    dialogueRequestPending = true;
     const sessionStorageKey = dialogueStorageKey(key);
     const controller = new AbortController(); activeDialogueController = controller;
     const timer = setTimeout(() => controller.abort(), 20000);
-    dialogueCurrentLines.set(key, '말을 들었어요. 잠시 생각하고 있어요.');
-    showConversation(card, dialogueCurrentLines.get(key), [], '답변을 기다리는 중 · Esc로 대화를 마칠 수 있습니다.');
     try {
       const inquiry = discussionPrompt && discussionQuestById.get(discussionPrompt.discussionId);
       const linkedContextQuest = inquiry?.contextQuestId ? questsById.get(inquiry.contextQuestId) : null;
@@ -3270,10 +3360,9 @@ async function sendConversation(card, playerText, replyId = null) {
     generationFailure = '';
   }
   if (!turn && generationFailure) {
-    dialogueCurrentLines.set(key, '이번 질문에 대한 생성 답변을 받지 못했습니다. 연결을 확인한 뒤 같은 질문을 다시 보낼 수 있습니다.');
+    dialogueCurrentLines.set(key, '답을 받지 못했습니다. ‘AI 다시 연결’을 누르면 같은 말을 다시 보냅니다.');
     const preparedQuestion = queuedDiscussionInquiry?.hostId === card.id ? [queuedDiscussionInquiry.promptKo] : [];
     showConversation(card, dialogueCurrentLines.get(key), preparedQuestion, generationFailure);
-    $('.journal').scrollTop = $('.journal').scrollHeight;
     return;
   }
   if (!turn) return;
@@ -3316,7 +3405,6 @@ async function sendConversation(card, playerText, replyId = null) {
   const conversationStatus = [generationFailure, recordFailure].filter(Boolean).join(' · ')
     || (localService ? '다른 일을 물어보거나 대화를 마치세요.' : [aiGenerated ? `AI 생성 답변 · ${card.displayNameKo}${rewardStatus}` : '', discussionProgressStatus].filter(Boolean).join(' · '));
   showConversation(card, dialogueCurrentLines.get(key), replies.map(reply => reply.textKo), conversationStatus);
-  $('.journal').scrollTop = $('.journal').scrollHeight;
 }
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !event.isComposing && $('#quest-journal').open) { event.preventDefault(); closeJournal(); return; }
@@ -3324,17 +3412,16 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !event.isComposing && sourceDrawerOpen) { event.preventDefault(); sourceDrawerOpen = false; sayRecord('자료 목록을 닫았다.'); return; }
   if (event.key === 'Escape' && !event.isComposing && characterListOpen) { event.preventDefault(); restoreCharacterListView(); return; }
   if (event.key === 'Escape' && activeDialogueHost && !event.isComposing) { event.preventDefault(); finishConversation(activeDialogueHost); return; }
-  if (ownsKeyboardInput(event) || state.endingId) return;
+  if (ownsKeyboardInput(event) || state.endingId || ($('dialog[open]') && !$('#quest-journal').open)) return;
   if (!$('#learning-screen').hidden) {
     if (event.key === 'Escape') { event.preventDefault(); hideLearningScreen(); }
     return;
   }
-  const direction = ({ ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down', ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' })[event.key];
-  if (direction) { event.preventDefault(); move(direction); }
+  if (event.repeat) return;
   if (!activeDialogueHost && (event.key === 'j' || event.key === 'J')) { event.preventDefault(); if ($('#quest-journal').open) closeJournal(); else openJournal(); return; }
+  if ($('#quest-journal').open) return;
   if (!activeDialogueHost && (event.key === 'e' || event.key === 'E' || event.key === 'Enter')) { event.preventDefault(); interact(); }
   if (!activeDialogueHost && (event.key === 'h' || event.key === 'H')) { event.preventDefault(); openSourceDrawer(); }
-  if (event.key === 'Escape' && activeDialogueHost) { finishConversation(activeDialogueHost); return; }
   if (event.key === 'Escape' && state.player.embodiment) { const released = releaseHost(state, currentMap()); if (released.ok) { setState(released.state); say('몸을 놓아주다', '그 사람은 자기 자리에서 계속 살아간다. 네가 본 것과 그 사람이 아는 것은 섞이지 않는다.', []); } }
 });
 document.querySelectorAll('[data-move]').forEach(button => button.addEventListener('click', () => move(button.dataset.move)));

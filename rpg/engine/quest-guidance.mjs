@@ -26,17 +26,31 @@ function walkPath(state, map, target, { radius = 1, targetHostId = null, ignoreR
   const start = actor?.position;
   if (!start) return null;
   const collision = map.layers?.find(layer => layer.name === 'Collision');
-  const blocked = ignoreResidents ? new Set() : new Set(Object.values(state.hosts).filter(person => person.historicalAliveAndPresent && person.mapId === map.mapId && person.id !== state.player.embodiment && person.id !== targetHostId).map(person => `${person.position.x},${person.position.y}`));
-  const isOpen = (x, y) => x >= 0 && y >= 0 && x < map.width && y < map.height && collision?.data?.[y * map.width + x] === 0 && !blocked.has(`${x},${y}`);
-  const key = point => `${point.x},${point.y}`;
-  const queue = [{ x: start.x, y: start.y, path: [] }], seen = new Set([key(start)]);
-  while (queue.length) {
-    const point = queue.shift();
-    if (distance(point, target) <= radius) return point.path;
-    for (const direction of DIRECTIONS) {
-      const next = { x: point.x + direction.dx, y: point.y + direction.dy }, nextKey = key(next);
-      if (seen.has(nextKey) || !isOpen(next.x, next.y)) continue;
-      seen.add(nextKey); queue.push({ ...next, path: [...point.path, direction] });
+  if (distance(start, target) <= radius) return [];
+  if(!collision?.data)return null;
+  const {width,height}=map, count=width*height;
+  // Store a single incoming direction per cell, then reconstruct only the winning path.
+  const via=new Uint8Array(count), queue=new Int32Array(count);
+  if(!ignoreResidents)for(const person of Object.values(state.hosts)){
+    if(person.historicalAliveAndPresent && person.mapId===map.mapId && person.id!==state.player.embodiment && person.id!==targetHostId)
+      via[person.position.y*width+person.position.x]=255;
+  }
+  const origin=start.y*width+start.x;
+  queue[0]=origin;via[origin]=255;
+  for(let head=0,tail=1;head<tail;head++){
+    const at=queue[head], x=at%width,y=Math.floor(at/width);
+    if(Math.abs(x-target.x)+Math.abs(y-target.y)<=radius){
+      const path=[];
+      for(let cursor=at;cursor!==origin;){
+        const d=DIRECTIONS[via[cursor]-1];
+        path.push(d);cursor-=d.dy*width+d.dx;
+      }
+      return path.reverse();
+    }
+    for(let i=0;i<DIRECTIONS.length;i++){
+      const nx=x+DIRECTIONS[i].dx,ny=y+DIRECTIONS[i].dy,idx=ny*width+nx;
+      if(nx<0||ny<0||nx>=width||ny>=height||via[idx]||collision.data[idx]!==0)continue;
+      via[idx]=i+1;queue[tail++]=idx;
     }
   }
   if (ignoreResidents) return null;
@@ -194,15 +208,27 @@ export function resolveQuestGuidance({ state, quests, maps, hostCards }) {
       && state.quests[item.id]?.status !== 'resolved' && questPrerequisitesMet(state, item)).sort((a,b)=>(a.date??'').localeCompare(b.date??''));
     const observerQuest = availableQuests.find(item => item.entry?.mapId === mapId) ?? availableQuests[0];
     const eligibleIds = observerQuest ? new Set(observerQuest.actions.flatMap(action => action.hostIds)) : null;
-    const candidates = Object.values(state.hosts).filter(person => person.historicalAliveAndPresent && (!eligibleIds || eligibleIds.has(person.id)))
-      .map(person => {
-        const route = routeFrom(mapId, person.mapId, null, maps, state.world.date);
-        const walkDirections = route?.length ? walkPath(state, map, route[0], { radius: 1 }) : route ? walkPath(state, map, person.position, { radius: 2, targetHostId: person.id }) : null;
-        return { person, card: hostCards.find(item => item.id === person.id), route, walkDirections };
-      })
-      .filter(item => item.card && item.route !== null && item.walkDirections !== null)
-      .sort((a, b) => (a.route.length * 1000 + a.walkDirections.length) - (b.route.length * 1000 + b.walkDirections.length));
-    const next = candidates[0];
+    const people=Object.values(state.hosts).filter(person=>person.historicalAliveAndPresent&&(!eligibleIds||eligibleIds.has(person.id)));
+    const routes=new Map(), exits=new Map();
+    let next, best=Infinity;
+    // A reachable local resident always outranks a trip through another district.
+    for(const local of [true,false]){
+      if(!local&&best<1000)break;
+      for(const person of people){
+        if((person.mapId===mapId)!==local)continue;
+        const card=hostCards.find(item=>item.id===person.id);
+        if(!card)continue;
+        if(!routes.has(person.mapId))routes.set(person.mapId,routeFrom(mapId,person.mapId,null,maps,state.world.date));
+        const route=routes.get(person.mapId);
+        if(!route||route.length*1000>=best)continue;
+        if(local&&distance(person.position,state.player.position)-2>=best)continue;
+        if(!local&&!exits.has(route[0].objectId))exits.set(route[0].objectId,walkPath(state,map,route[0],{radius:1}));
+        const walkDirections=local?walkPath(state,map,person.position,{radius:2,targetHostId:person.id}):exits.get(route[0].objectId);
+        if(!walkDirections)continue;
+        const cost=route.length*1000+walkDirections.length;
+        if(cost<best){next={person,card,route,walkDirections};best=cost;}
+      }
+    }
     const traveling = Boolean(next?.route.length);
     const immediate = traveling ? { ...next.route[0], kind: 'exit' } : next ? { mapId, kind: 'npc', npcId: next.person.id, x: next.person.position.x, y: next.person.position.y } : null;
     const walkDirections = next?.walkDirections ?? null;

@@ -5305,7 +5305,9 @@ function rememberAndShareEventReports(state, eventRows, personalContacts) {
 
 function advanceNpcWorld(state, elapsedMinutes, maps, options = {}) {
   if (!Number.isFinite(elapsedMinutes) || elapsedMinutes <= 0) return state;
-  const next = clone(state);
+  // Simulation only appends ledger rows. Do not recopy the entire history for every footstep.
+  const next = clone({...state,ledger:[]});
+  next.ledger = state.ledger.slice();
   const tickCount = Math.min(10080, Math.max(1, Math.floor(elapsedMinutes))), movementLog = [], deliveryLog = [];
   const startClock = next.world.clockMinutes ?? 540, stateChanges = [], exchangeLog = [], careLog = [], paymentLog = [], housingLog = [], mealLog = [], goalLog = [], personalContactLog = [], restRecoveryLog = [], personalGoalLog = [], personalLifeOutcomeLog = [], workLog = [], livingEventLog = [];
   for (let tick = 1; tick <= tickCount; tick += 1) {
@@ -5380,8 +5382,7 @@ function advanceNpcWorld(state, elapsedMinutes, maps, options = {}) {
     appendLedgerEvent(next, entry, state);
   }
   const previousV47Events = new Set(Object.keys(next.world.v47?.events ?? {}));
-  const v47Next = advanceV47World(next, { date: next.world.date, clockMinutes: next.world.clockMinutes });
-  if (v47Next !== next) Object.assign(next, v47Next);
+  V47Runtime.advanceV47Draft(next,next.world.date,next.world.clockMinutes);
   for (const event of Object.values(next.world.v47?.events ?? {}).filter(row => row.npcAutonomy?.status === 'UNATTENDED_PENDING'
     && !row.npcAutonomy.outcomeApplied && row.autonomousOutcome?.worldChange)) {
     const authored = event.autonomousOutcome.worldChange;
@@ -5758,7 +5759,8 @@ function moveActor(state, direction, map, maps = { [map?.mapId]: map }) {
   let yielded = null;
   if (!canOccupy(map, x, y, hostId, timed.hosts, timed.world)) yielded = yieldBlockingResident(timed, map, x, y, hostId);
   if (!canOccupy(map, x, y, hostId, timed.hosts, timed.world)) return { state, moved: false, reason: 'collision' };
-  const next = clone(timed);
+  // A positive tick from advanceWorldTime owns a new state, including its hosts.
+  const next = timed;
   const nextActor = hostId ? next.hosts[hostId] : next.player;
   nextActor.position = { x, y };
   nextActor.facing = direction;
