@@ -2,7 +2,7 @@ import { createRenderer } from './engine/renderer.js';
 import { ambientConversations } from './data/ambient-conversations.mjs';
 import { historicalConversationChoices as getHistoricalConversationChoices } from './data/historical-conversation-choices.mjs';
 import { decorateCardsWithEraProfiles } from './engine/era-profiles.mjs';
-import { objectIsPresent, questPrerequisitesMet } from './engine/world-presentation.mjs';
+import { objectIsPresent, questPrerequisitesMet, isActionableInteraction } from './engine/world-presentation.mjs';
 import { questChoices, continuationQuest, fixedEventWaitForWitness, europeNewsWaitForReaders, resolveObjectQuest, retainProgressionAction, formatStoryActionGuidanceKo } from './engine/quest-presentation.mjs';
 import { questOutcomeSummary } from './engine/quest-outcome-summary.mjs';
 import { nextGuidedWalkStep, formatMissionActionKo, guideToMapObject, guideToResident, questRosterTargetHostId, resolveGuidedPossessionInteraction, resolveQuestGuidance } from './engine/quest-guidance.mjs';
@@ -251,17 +251,39 @@ let characterListOpen = false, characterListReturnView = null;
 let lastDialogActions = [], lastDialogOptions = {};
 let queuedDiscussionInquiry = null, showAllDiscussionQuestions = false;
 let guidedWalk = null;
+import { createRiverHud } from './river-hud.mjs';
+import { riverPlay } from './engine/river-play.mjs';
+const hud = createRiverHud({
+  cards,
+  close() {
+    if (activeDialogueHost) finishConversation(activeDialogueHost);
+    else if (characterListOpen) {
+      const previous=characterListReturnView;
+      restoreCharacterListView();
+      if(previous?.actions.length)return;
+    }
+    sourceDrawerOpen = false;
+    hud.hide();
+  },
+});
+const river=riverPlay({getState:()=>state,maps,cards,renderer,hud,requestRender,
+  save(){localStorage.setItem('v33-rpg-save',saveGame(state));$('#load').disabled=false;},
+  refresh(){updateHud();requestRender();},
+  readSource(){openSourceReader(raskolnikovSource);},
+});
+$('#trails').onclick=()=>{if(!activeDialogueHost)river.board();};
+$('#dock').insertAdjacentHTML('afterbegin','<button type="button" id="nearby-job" hidden></button>');
 const tutorialStorageKey = 'v34-tutorial-stage';
 let tutorialStage = localStorage.getItem(tutorialStorageKey) ?? '0';
 const tutorialCopy = [
-  '먼저 가까운 사람에게 다가가 보세요. 이미 곁에 있으면 바로 살펴보기를 눌러도 됩니다.',
-  '사람 가까이에서 E 또는 살펴보기를 누르면 그 사람의 사정과 몸을 빌리는 선택이 나옵니다.',
-  '몸을 빌리면 그 사람의 자리와 아는 것이 적용됩니다. 아래 목표에서 지금 할 일을 확인하세요.',
-  'J 또는 수첩 열기로 해야 할 일, 가진 것, 읽은 자료를 나누어 볼 수 있습니다.',
-  '해야 할 일을 읽었으면 수첩을 닫으세요. 필요할 때 목적지를 표시할 수 있습니다.',
-  '표시된 곳에 가서 실제 문서나 물건을 살펴보세요. 조사와 선택이 기록되어야 다음 단계로 넘어갑니다.',
-  '사람 가까이에서 말 걸기를 누르세요. 선택지는 빠른 대답이고, 직접 입력은 원하는 말입니다.',
-  '대화를 마치면 아래 ‘생각과 사건을 묻는 임무’에서 쟁점을 하나 고르세요. 질문을 담고 서로 다른 두 사람에게 같은 문제를 물은 뒤, 답을 비교하고 내 입장을 수첩에 기록하면 됩니다.',
+  '방향키로 걷거나 지도 위를 눌러 보세요.',
+  '사람 곁에서 E를 눌러 말을 거세요.',
+  '이름을 골라 그 사람의 하루를 시작하세요.',
+  '수첩을 열어 첫 임무를 확인하세요.',
+  '수첩을 닫고 거리로 돌아가세요.',
+  '금빛 표식까지 걸어가서 E로 살펴보세요.',
+  '이웃 곁에서 말 걸기를 눌러 보세요.',
+  '답을 고르거나 직접 한마디 건네세요.',
 ];
 function updateTutorial() {
   const card = $('#tutorial-card');
@@ -273,7 +295,7 @@ function updateTutorial() {
 function tutorialAdvance(eventName) {
   if (tutorialStage === 'done') return;
   const stage = Number(tutorialStage);
-  const advances = { move: [[0,1]], inspect: [[0,2],[1,2]], possess: [[2,3]], journalOpen: [[3,4]], journalClose: [[4,5]], target: [[5,6]], talk: [[6,7]], finish: [[7,8]] };
+  const advances = { move: [[0,1]], inspect: [[0,2],[1,2]], possess: [[0,3],[1,3],[2,3]], journalOpen: [[3,4]], journalClose: [[4,5]], target: [[5,6]], talk: [[6,7]], finish: [[7,8]] };
   const nextStage = advances[eventName]?.find(([from]) => from === stage)?.[1];
   if (nextStage !== undefined) {
     tutorialStage = String(nextStage);
@@ -441,7 +463,8 @@ const relationLabels = { editorial_office: '편집부', workshop: '작업장 동
 function render(now) {
   renderFrame = null;
   const map = currentMap();
-  renderer.draw(state, map, now, lastMoveAt, { ...missionGuidance, pinned: destinationPinned, dialogueActive: Boolean(activeDialogueHost) });
+  if(river.active())river.draw(now);
+  else renderer.draw(state, map, now, lastMoveAt, { ...missionGuidance, pinned: destinationPinned, marks:river.offers(), dialogueActive: Boolean(activeDialogueHost) });
   const animate = renderer.needsAmbientFrames(map) && document.visibilityState !== 'hidden';
   if (now - lastMoveAt < 360 || animate) renderTimer = window.setTimeout(() => { renderTimer = null; requestRender(); }, animate ? 80 : 40);
 }
@@ -468,8 +491,7 @@ function say(title, text, actions = [], { keepMissionContext = false } = {}) {
   $('.lower').classList.toggle('show-mission-context', showMissionContext);
   $('.lower').classList.remove('has-typesetter', 'has-proof');
   $('.actions').classList.remove('roster-options', 'type-setter-active', 'timeline-puzzle-active', 'history-event-options');
-  $('#mission-tracker').hidden = !shouldShowQuestTracker({ ending: Boolean(state.endingId), hasActions: visibleActions.length > 0,
-    storyOverview, activeDialogue: Boolean(activeDialogueHost), keepVisible: keepMissionContext });
+  $('#mission-tracker').hidden = !!(state.endingId||state.world.activeRealm);
   $('#actions').replaceChildren(...visibleActions.map(({ label, subcopy, run, disabled = false, className = '' }) => {
     const button = document.createElement('button');
     button.type = 'button'; button.disabled = disabled; if (className) button.className = className;
@@ -480,6 +502,7 @@ function say(title, text, actions = [], { keepMissionContext = false } = {}) {
   }));
   $('.journal').scrollTop = 0;
   $('#journal-text').scrollTop = 0;
+  hud.present(title, text);
   requestRender();
 }
 const setState = candidate => {
@@ -560,7 +583,7 @@ function updateHud() {
     ? { questTitleKo: '', actionKo: '', placeKo: '', reasonKo: '', howKo: '', target: null, progress: { completedSteps: 0, totalSteps: 0 }, blocked: false }
     : resolveQuestGuidance({ state, quests: questList, maps, hostCards: cards });
   const tracker = $('#mission-tracker'); tracker.hidden = !shouldShowQuestTracker({ ending: Boolean(state.endingId), literaryScene: inLiteraryScene,
-    hasActions: $('.lower').classList.contains('has-actions'), storyOverview: $('.lower').classList.contains('story-overview'), activeDialogue: Boolean(activeDialogueHost),
+    hasActions: false, storyOverview: false, activeDialogue: Boolean(activeDialogueHost),
     keepVisible: Boolean(state.historicalSession || state.player.dialogueGrowth?.trackedDiscussion || missionGuidance.questId) });
   $('#mission-identity').textContent = host ? `현재 빙의: ${host.displayNameKo} · ${host.occupation}` : '현재 인물: 관찰자';
   $('#mission-title').textContent = missionGuidance.questTitleKo ?? '지금 할 일';
@@ -1084,6 +1107,21 @@ function updateHud() {
   logs.unshift(...cityReactions);
   fill('#journal-history', logs.length ? logs : ['아직 남긴 기록이 없습니다.'], 'li');
   updateTutorial();
+  const job=river.offers().find(j=>nearTile(actor().position,j,2));
+  $('#nearby-job').hidden=!job;
+  if(job){
+    $('#nearby-job').textContent='! '+job.name;
+    $('#nearby-job').onclick=()=>river.start(job.id);
+  }
+  $('#mission-title').textContent=$('#mission-title').textContent.replace(' · 도입 퀘스트','');
+  $('#journal-quest-title').textContent=$('#mission-title').textContent;
+  if(missionGuidance?.target&&walkingStep.status==='ARRIVED'&&focusedV47Quest){
+    $('#mission-action').textContent=focusedV47Quest.objectiveKo||missionGuidance.actionKo;
+    $('#use').textContent='살펴보기';
+  }
+  if (!guidedWalk) walkButton.textContent='길 따라 걷기';
+  if(requiredRole)roleButton.textContent=requiredRole.displayNameKo+' 선택';
+  if(river.active())river.sync();
 }
 function setJournalTab(name) {
   document.querySelectorAll('[data-journal-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.journalTab === name)));
@@ -1255,7 +1293,7 @@ async function probeApiGeneration() {
     clearTimeout(timer); button.disabled = false; renderApiDiagnostics();
   }
 }
-function sayRecord(text) { $('#record').textContent = text; }
+function sayRecord(text) { $('#record').textContent = text; hud.notice(text); }
 function currentNearby() {
   const at = actor().position;
   const people = Object.values(state.hosts).filter(host => host.historicalAliveAndPresent && host.mapId === currentMap().mapId).map(host => ({
@@ -1445,38 +1483,30 @@ function selectV47Story(storyId) {
     ]);
     return;
   }
-  const activeTask = guide.status === 'READY'
-    ? `지금 할 일 · ${guide.currentTitleKo}\n${guide.currentTaskKo}`
-    : guide.status === 'WAITING_FOR_DATE'
-      ? `첫 장면 · ${guide.currentTaskKo}`
-      : `먼저 할 퀘스트 · ${guide.currentTitleKo}\n${guide.currentContextKo || guide.currentTaskKo}`;
-  const activities = entry.activitiesKo?.length
-    ? `\n\n현장 활동\n${entry.activitiesKo.map(item => `· ${item.labelKo} — ${item.startKo}`).join('\n')}` : '';
   const nextActions = [
     ...(missionGuidance?.target ? [{ label: '현재 목적지까지 걷기', run: () => {
       say('지금 할 일', guide.currentTaskKo, [], { keepMissionContext: true });
       updateHud(); toggleGuidedWalk();
     } }] : []),
-    { label: `현재 퀘스트 확인 · ${guide.currentTitleKo}`,
-      subcopy: `${guide.currentTaskKo} · 수첩에서 장소와 다음 행동을 확인합니다`, run: openJournal },
-    { label: '퀘스트에 맞는 인물 고르기', subcopy: '인물 목록에서 이름을 누르면 그 사람으로 바로 움직입니다', run: openCharacterList },
-    ...(missionGuidance?.target ? [{ label: '지도에 현재 목표 표시', subcopy: '목적지 표시를 켜서 갈 곳을 확인합니다',
-      run: () => { destinationPinned = true; updateHud(); requestRender(); } }] : []),
+    { label: '직접 걷기',run:()=>{destinationPinned=true;hud.hide();updateHud();requestRender();} },
+    { label: '인물 고르기', run: openCharacterList },
     { label: '다른 현장 고르기', run: openHistoricalEventMenu },
   ];
-  const timelineNote = entry.timelineNoteKo ? `\n\n${entry.timelineNoteKo}` : '';
-  say(`${entry.titleKo} · ${entry.statusLabelKo}`, `${entry.introKo}${timelineNote}\n\n${activeTask}${activities}`, nextActions);
+  say(entry.titleKo, guide.currentTaskKo, nextActions);
 }
 function openHistoricalEventMenu() {
   eventButton.textContent = '역사 현장';
-  const storyActions = resolveV47StoryMenuEntries(state, questList, campaign).map(entry => ({
+  if(activeDialogueHost)return;
+  const storyActions = resolveV47StoryMenuEntries(state, questList, campaign).filter(entry=>entry.id!=='MAIN05').map(entry => ({
     label: `${entry.titleKo} · ${entry.statusLabelKo}`,
-    subcopy: `${entry.dateKo}\n${entry.menuTaskKo}`,
+    subcopy: entry.id==='MAIN01'?'배포가 금지된 책 한 권이 서점에 도착했다.':'파리에서 온 신문 한 장이 금요일 모임을 뒤흔든다.',
     run: () => selectV47Story(entry.id),
   }));
   // Retain the old session readers for existing saves, but do not offer the
   // retired 1825/1836/1861 prototypes alongside the authored 1848 stories.
-  say('역사 현장', '이야기를 고르면 맡을 인물과 첫 번째 할 일이 나옵니다.', storyActions);
+  const run=state.player.river?.runs.crime;
+  storyActions.push({label:'죄와 벌 · '+(run?.done?'다시 시작':run?'이어서':'지금 시작'),subcopy:'라스콜리니코프의 눈으로 걷는 한여름의 페테르부르크.',run:()=>river.start('crime')});
+  say('역사 현장', '', storyActions);
   $('.actions').classList.add('history-event-options');
 }
 function beginHistoricalEvent(event) {
@@ -2367,17 +2397,18 @@ function inspect(object) {
         const result = possessHost(state, card.id, currentMap());
         if (result.ok) {
           setState(result.state); tutorialAdvance('possess');
-          const opening = role ? `${role.entrySituationKo}\n\n${context.playerFacing.premiseKo}\n\n${role.personalStakesKo}` : `눈높이가 달라졌다. ${card.personalObjective} ${describeHostMoney(host.money)}`;
-          say(role ? context.playerFacing.sceneTitleKo : card.displayNameKo, opening, role ? [{ label: '사건의 배경과 확인할 질문', run: () => caseContextButton.click() }] : []);
-          sayRecord(`시야 전환 · ${card.displayNameKo}`);
+          if (role) say(context.playerFacing.sceneTitleKo, role.entrySituationKo, [
+            {label:'수첩 보기',run:openJournal},{label:'사건의 배경',run:()=>caseContextButton.click()}
+          ]);
+          else {hud.hide();$('#resume').hidden=true;sayRecord(card.displayNameKo+' · '+describeHostMoney(host.money));}
         } else sayRecord(result.reason === 'already_embodied' ? '먼저 현재 몸을 놓아주자.' : '한두 걸음 더 가까이 가 보자.');
       } }];
       if (role) options.push({ label: '이 사건의 맥락을 먼저 읽는다', subcopy: context.playerFacing.decisionQuestionKo, run: () => caseContextButton.click() });
-      say(card.displayNameKo, `${intro}\n\n가까이에서 그 사람의 시야로 들어갈 수 있다.`, options);
+      say(card.displayNameKo, intro, options);
     }
   } else if (object.type === 'map-exit') {
     const result = transitionMap(state, props.exitId, maps);
-    if (result.ok) { setState(result.state); say('문을 나서다', `${currentMap().metadata.displayNameKo}의 공기와 소리가 바뀐다. 다른 사람들은 각자 있던 자리에 남아 있다.`, []); sayRecord('직접 문을 지나 장소를 옮겼다.'); }
+    if (result.ok) { setState(result.state);hud.hide();$('#resume').hidden=true;sayRecord(currentMap().metadata.displayNameKo); }
     else if (result.reason === 'host_lacks_access') { say('이 몸으로는 들어갈 수 없다', '맡은 일과 신분에 따라 드나들 수 있는 곳이 다르다. 다른 공개 길을 찾아보자.', []); sayRecord('현재 인물에게 이 장소의 출입 권한이 없다.'); }
     else if (result.reason === 'closed_hours') {
       const access = maps[props.targetMapId]?.metadata?.access, now = ((state.world.clockMinutes % 1440) + 1440) % 1440;
@@ -2695,10 +2726,12 @@ function switchToRosterCharacter(card) {
   }
   setState(result.state);
   tutorialAdvance('possess');
-  say(card.displayNameKo, `${card.occupation}. ${card.personalObjective}`, []);
-  sayRecord(`시야 전환 · ${card.displayNameKo}`);
+  characterListOpen=false;characterListReturnView=null;
+  hud.hide();$('#resume').hidden=true;
+  sayRecord(card.displayNameKo+' · '+card.occupation);
 }
 function openCharacterList() {
+  if(activeDialogueHost)return;
   const returnView = characterListOpen ? characterListReturnView : {
     title: $('#headline').textContent,
     text: $('#journal-text').textContent,
@@ -2804,7 +2837,43 @@ function stopGuidedWalk() {
   clearTimeout(guidedWalk.timer); guidedWalk = null;
   const button = $('#mission-walk'); if (button) button.textContent = '목표 근처까지 걷기';
 }
-function toggleGuidedWalk() {
+const hoverLabel=document.createElement('div');
+hoverLabel.id='hover-label';hoverLabel.hidden=true;$('.playfield').append(hoverLabel);
+canvas.addEventListener('pointermove',event=>{
+  hoverLabel.hidden=true;
+  if(river.active()||event.pointerType==='touch'||hud.open)return;
+  const tile=renderer.tileAt(event.offsetX,event.offsetY);if(!tile)return;
+  const person=Object.values(state.hosts).find(h=>h.historicalAliveAndPresent&&h.mapId===state.world.currentMapId&&h.position.x===tile.x&&[tile.y,tile.y+1].includes(h.position.y));
+  const object=currentMap().layers.find(l=>l.name==='Interactions').objects.find(o=>o.x===tile.x*16&&o.y===tile.y*16&&objectIsPresent(o,state,questList)&&isActionableInteraction(o,state,currentMap(),questList));
+  if(person&&(nearTile(actor().position,person.position,2)||missionGuidance?.target?.npcId===person.id))return;
+  const label=person?cards.find(c=>c.id===person.id)?.displayNameKo:object?.name;
+  if(!label)return;
+  hoverLabel.textContent=label;hoverLabel.hidden=false;
+  hoverLabel.style.left=Math.max(6,Math.min(event.offsetX+12,innerWidth-hoverLabel.offsetWidth-6))+'px';
+  hoverLabel.style.top=Math.max(6,event.offsetY-hoverLabel.offsetHeight-12)+'px';
+});
+canvas.addEventListener('pointerleave',()=>{hoverLabel.hidden=true;});
+canvas.addEventListener('click',event=>{
+  hoverLabel.hidden=true;
+  if(activeDialogueHost || state.endingId)return;
+  const pos=renderer.tileAt(event.offsetX,event.offsetY);
+  if(!pos)return;
+  const job=river.offers().find(j=>j.x===pos.x&&(j.y===pos.y||j.y-1===pos.y));
+  if(job){river.start(job.id);return;}
+  const map=currentMap();
+  const person=Object.values(state.hosts).find(h=>h.historicalAliveAndPresent&&h.id!==state.player.embodiment&&h.mapId===map.mapId&&h.position.x===pos.x&&[pos.y,pos.y+1].includes(h.position.y));
+  const object=map.layers.find(l=>l.name==='Interactions').objects.find(o=>o.x===pos.x*16&&o.y===pos.y*16&&isActionableInteraction(o,state,map,questList));
+  if(person)pos.y=person.position.y;
+  toggleGuidedWalk({...pos,mapId:map.mapId,kind:person?'npc':object?'object':'ground',npcId:person?.id},()=>{
+    if(person){
+      const npc=currentNearby().find(o=>o.type==='npc'&&mapObjectProperties(o).hostId===person.id);
+      if(npc)inspect(npc);
+    } else if(object && currentNearby().includes(object))inspect(object);
+  });
+});
+function toggleGuidedWalk(point=null,arrive=null) {
+  if(point instanceof Event) point=null;
+  hud.hide();
   if (guidedWalk) { stopGuidedWalk(); updateHud(); return; }
   guidedWalk = { mapId: state.world.currentMapId, hostId: state.player.embodiment, questId: missionGuidance?.questId, steps: 0, timer: null };
   destinationPinned = true;
@@ -2816,9 +2885,10 @@ function toggleGuidedWalk() {
       || walk.hostId !== state.player.embodiment || walk.questId !== missionGuidance?.questId || walk.steps >= 200) {
       stopGuidedWalk(); updateHud(); return;
     }
-    const route = nextGuidedWalkStep(state, currentMap(), missionGuidance?.target);
+    const route = nextGuidedWalkStep(state, currentMap(), point??missionGuidance?.target);
     if (route.status !== 'WALKING') {
       stopGuidedWalk(); updateHud();
+      if(point&&route.status==='ARRIVED'){arrive?.();return;}
       sayRecord(route.status === 'ARRIVED' ? '도착했습니다. E 또는 살펴보기를 누르세요.' : '여기서 멈췄습니다. 목표와 주변 길을 확인하세요.');
       return;
     }
@@ -2835,9 +2905,10 @@ document.addEventListener('keydown', () => stopGuidedWalk(), true);
 function move(direction) {
   stopGuidedWalk();
   if (activeDialogueHost) finishConversation(activeDialogueHost);
+  hud.hide();
   if (state.endingId || !$('#learning-screen').hidden) return;
   const result = moveActor(state, direction, currentMap(), maps);
-  if (result.moved) { setState(result.state); tutorialAdvance('move'); lastMoveAt = performance.now(); }
+  if (result.moved) { $('#resume').hidden=true;setState(result.state); tutorialAdvance('move'); lastMoveAt = performance.now(); }
   else {
     updateHud(); requestRender();
     sayRecord(missionGuidance?.target
@@ -2860,8 +2931,8 @@ function finishConversation(hostId) {
   if (key) dialogueOpeningContexts.delete(key);
   const card = cards.find(item => item.id === hostId);
   tutorialAdvance('finish');
-  say(card.displayNameKo, '대화를 마쳤다. 그 사람은 지금 하던 일을 이어간다.', []);
-  sayRecord('대화 기록을 남기고 현장으로 돌아왔다.');
+  hud.hide();$('#resume').hidden=true;
+  $('#actions').replaceChildren();lastDialogActions=[];
 }
 function clearHistoricalDialogue() {
   const key = activeDialogueKey;
@@ -3276,7 +3347,7 @@ $('#load').addEventListener('click', () => {
   if (!saved) return;
   try {
     $('#learning-screen').hidden = true; document.body.classList.remove('learning-active');
-    setState(loadGame(saved, { maps, hostCards, quests: questList, learningExam })); restoreJournal();
+    hud.hide(); setState(loadGame(saved, { maps, hostCards, quests: questList, learningExam })); restoreJournal();
     if (state.endingId) renderEnding(campaign.endings.find(item => item.id === state.endingId));
     else if (['learning', 'public-prep', 'exam-choice', 'exam', 'result'].includes(state.learning.phase)) showLearningHub();
     else if (state.learning.phase === 'complete') showEndingChoices();
@@ -3299,6 +3370,7 @@ document.querySelectorAll('[data-journal-tab]').forEach(button => button.addEven
 $('#tutorial-skip').addEventListener('click', () => { tutorialStage = 'done'; localStorage.setItem(tutorialStorageKey, tutorialStage); updateTutorial(); sayRecord('도움말을 건너뛰었습니다. 수첩은 언제든 J로 열 수 있습니다.'); });
 $('#tutorial-replay').addEventListener('click', () => { tutorialStage = '0'; localStorage.setItem(tutorialStorageKey, tutorialStage); updateTutorial(); sayRecord('도움말을 처음부터 다시 시작합니다.'); });
 function restoreJournal() {
+  if(river.active())return;
   const latest = state.ledger.at(-1);
   if (latest?.questId && latest.actionId) {
     const quest = questsById.get(latest.questId), action = quest?.actions.find(item => item.id === latest.actionId);

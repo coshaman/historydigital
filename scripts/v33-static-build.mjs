@@ -13,7 +13,8 @@ await fs.cp(path.join(root, 'rpg'), path.join(output, 'rpg'), { recursive: true 
 for (const file of legacyRuntimeFiles) await fs.copyFile(path.join(root, file), path.join(output, file));
 for (const directory of ['assets', 'data', 'narrative', 'vendor']) await fs.cp(path.join(root, directory), path.join(output, directory), { recursive: true });
 await fs.writeFile(path.join(output, 'rpg/ai/config.js'), '// AI requests use the same-origin Vercel Function at /api/rpg/.\n');
-for (const file of [...required, ...legacyRuntimeFiles, 'vendor/three/three.module.min.js', 'vendor/three/three.core.min.js', 'vendor/three/LICENSE', 'data/v6-gold-cases.json', 'narrative/MAIN_20MIN_DIALOGUE.json', 'assets/window-anichkov-1830.jpg', 'assets/portraits/alexei-orlov.png']) {
+const riverFiles = ['rpg/river.css','rpg/river-hud.mjs','rpg/engine/river-play.mjs','rpg/engine/embankment.mjs','rpg/data/river-stories.mjs'];
+for (const file of [...required, ...riverFiles, ...legacyRuntimeFiles, 'vendor/three/three.module.min.js', 'vendor/three/three.core.min.js', 'vendor/three/LICENSE', 'data/v6-gold-cases.json', 'narrative/MAIN_20MIN_DIALOGUE.json', 'assets/window-anichkov-1830.jpg', 'assets/portraits/alexei-orlov.png']) {
   const stat = await fs.stat(path.join(output, file)).catch(() => null);
   if (!stat?.isFile() || stat.size === 0) throw new Error(`Missing static RPG artifact: ${file}`);
 }

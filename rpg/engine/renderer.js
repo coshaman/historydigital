@@ -1,3 +1,4 @@
+import {paintStreet,waymark,drawStreetSign} from './embankment.mjs';
 import { objectIsPresent, interactionTile, isActionableInteraction, ambientBubbleFor } from './world-presentation.mjs';
 import { atmosphereForMap, mapHasAtmosphere, weatherForDate } from './atmosphere.mjs';
 import { drawPetersburgStreetLife } from './petersburg-street-life.mjs';
@@ -140,6 +141,7 @@ export function createRenderer(canvas, assets) {
     });
   }
   function getImage(url) {
+    url=String(url);
     if (!images.has(url)) { const image = new Image(); image.onload = () => { mapCache.clear(); redrawAfterAssetLoad(); }; image.src = url; images.set(url, image); }
     return images.get(url);
   }
@@ -170,9 +172,11 @@ export function createRenderer(canvas, assets) {
         paint.drawImage(tileImage, sx, sy, tile, tile, x * tile, y * tile, tile, tile);
       }
     }
+    paintStreet(paint,map);
     mapCache.set(map.mapId, surface);
     return surface;
   }
+  let lastCamera;
   function draw(state, map, time = 0, lastMoveAt = 0, objective = null) {
     latestDrawArgs = [state, map, time, lastMoveAt, objective];
     resize();
@@ -180,8 +184,10 @@ export function createRenderer(canvas, assets) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const actor = state.player.embodiment ? state.hosts[state.player.embodiment] : state.player;
+    const fit=Math.min(w/map.width,h/map.height);
     const camera = calculateCamera({ viewportWidth: w, viewportHeight: h, mapWidth: map.width, mapHeight: map.height,
-      tileSize: tile, position: actor.position, zoom: Number(map.metadata?.cameraZoom) || 2.25 });
+      tileSize: tile, position: actor.position, zoom: Math.max(Math.min(50,Math.max(34,h/19)),w/map.width,h/map.height)/fit });
+    lastCamera=camera;
     const { scale, offsetX: ox, offsetY: oy } = camera;
     const weather = weatherForDate(state.world.date, Math.floor((state.world.clockMinutes ?? 0) / 1440));
     ctx.fillStyle = map.metadata?.canvasGutterColor ?? '#62564b'; ctx.fillRect(0, 0, w, h);
@@ -198,8 +204,10 @@ export function createRenderer(canvas, assets) {
       ctx.restore();
     }
     const objectLayer = map.layers.find(item => item.name === 'Interactions');
-    const visibleObjects = (objectLayer?.objects ?? []).filter(object => objectIsPresent(object, state, assets.quests));
-    const visibleActors = [...hostCards].filter(card => {
+    const visibleObjects = (objectLayer?.objects ?? []).filter(object => objective?.cast
+      ? object.properties?.some(p=>p.name==='displayAsset') && object.type!=='quest-object'
+      : objectIsPresent(object, state, assets.quests));
+    const visibleActors = [...(objective?.cast??hostCards)].filter(card => {
       const host = state.hosts[card.id];
       return host && host.mapId === map.mapId && host.historicalAliveAndPresent !== false;
     });
@@ -246,6 +254,11 @@ export function createRenderer(canvas, assets) {
     for (const entry of sceneEntries) {
       if (entry.kind === 'object') {
         const { object, properties: p } = entry;
+        if (object.type==='quest-object' && !p.displayAsset && !isActionableInteraction(object,state,map,assets.quests)) continue;
+        if (map.mapId==='nevsky'&&!p.displayAsset&&(object.type==='map-exit'||object.type==='source')){
+          if(object.type!=='map-exit'||object.y!==128)drawStreetSign(ctx,ox+object.x*scale,oy+object.y*scale,scale,object);
+          continue;
+        }
         const x = ox + object.x * scale, y = oy + object.y * scale;
         const index = interactionTile(object) - 1;
         const width = Number(p.displayWidth) || tile, height = Number(p.displayHeight) || tile;
@@ -287,7 +300,7 @@ export function createRenderer(canvas, assets) {
       const sprite = getImage(new URL(`../${atlas.file}`, import.meta.url));
       const active = state.player.embodiment === card.id;
       const frameCount = atlas.framesPerDirection ?? 3, frameWidth = atlas.frameWidth ?? 16, frameHeight = atlas.frameHeight ?? 24;
-      const frame = !reducedMotion && active && time - lastMoveAt < 360 ? Math.floor(time / 120) % frameCount : 0;
+      const frame = !reducedMotion && (active||objective?.cast&&host.facing!=='down') && time - lastMoveAt < 360 ? Math.floor(time / 120) % frameCount : 0;
       const dir = atlas.directionRows?.[host.facing] ?? ({ down: 0, up: 1, left: 2, right: 3 })[host.facing] ?? 0;
       const px = ox + host.position.x * tile * scale, tileY = oy + host.position.y * tile * scale;
       const py = Math.max(tileY, oy + 8 * scale);
@@ -305,13 +318,14 @@ export function createRenderer(canvas, assets) {
       const focusedTarget = objective?.pinned && objective.target?.mapId === map.mapId;
       const isTarget = focusedTarget && (objective.target.objectId === object.id
         || (Math.floor(object.x / tile) === objective.target.x && Math.floor(object.y / tile) === objective.target.y));
+      if(!isTarget&&map.mapId==='nevsky'&&['map-exit','source'].includes(object.type))continue;
       const pulse = focusedTarget && !isTarget ? .28
         : reducedMotion ? .72 : .62 + (Math.sin(time / 520) + 1) * .12;
       ctx.save(); ctx.globalAlpha = pulse; ctx.strokeStyle = '#f0d79e'; ctx.lineWidth = Math.max(1.5, 1.5 * scale);
       ctx.strokeRect(x + scale, y + scale, 14 * scale, 14 * scale);
       ctx.fillStyle = '#f0d79e'; ctx.beginPath(); ctx.arc(x + 14 * scale, y + 2 * scale, Math.max(1.5, scale * 1.7), 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
-    const ambient = ambientBubbleFor(state, hostCards, map, time, Boolean(objective?.dialogueActive), assets.ambientConversations ?? []);
+    const ambient = !objective?.cast && ambientBubbleFor(state, hostCards, map, time, Boolean(objective?.dialogueActive), assets.ambientConversations ?? []);
     if (ambient) {
           const speakers = ambient.exchange ?? [{ hostId: ambient.hostId, lineKo: ambient.line, mood: 'calm' }];
           speakers.forEach(speaker => {
@@ -334,7 +348,12 @@ export function createRenderer(canvas, assets) {
           });
     }
     const px = ox + actor.position.x * tile * scale, py = oy + actor.position.y * tile * scale;
-    if (!state.player.embodiment) { ctx.fillStyle = '#efe0b5'; ctx.fillRect(px + 7 * scale, py + 5 * scale, 3 * scale, 8 * scale); ctx.fillRect(px + 5 * scale, py + 3 * scale, 7 * scale, 3 * scale); }
+    if (!state.player.embodiment) {
+      ctx.save();ctx.translate(px,py);ctx.scale(scale,scale);
+      ctx.fillStyle='#1c273c77';ctx.beginPath();ctx.ellipse(8,15,7,2,0,0,Math.PI*2);ctx.fill();
+      for(const [x,y,w,h,color] of [[4,0,8,14,'#294053'],[5,12,2,4,'#121e2a'],[9,12,2,4,'#121e2a'],[3,3,10,8,'#1b3041'],[6,-4,5,6,'#ffddaf'],[3,-5,11,2,'#15222e'],[5,-9,7,4,'#243344'],[5,-6,7,1,'#c99255'],[4,1,8,2,'#acf1df'],[6,3,2,7,'#69b8b6']]){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+      ctx.restore();
+    }
     // Warm paper lanterns mark the active space without covering tile detail.
     const glow = ctx.createRadialGradient(px + 8 * scale, py + 8 * scale, 2, px + 8 * scale, py + 8 * scale, 46 * scale);
     const pulse = reducedMotion ? 0.5 : (Math.sin(time / 850) + 1) / 2;
@@ -410,10 +429,27 @@ export function createRenderer(canvas, assets) {
       }
       ctx.restore();
     }
+    const size=tile*scale;
+    if (!objective?.dialogueActive) {
+      for(const card of visibleActors){
+        const host=state.hosts[card.id], p=host.position;
+        if(card.id!==state.player.embodiment && !objective?.marks?.some(m=>m.x===p.x&&m.y===p.y) && (objective?.target?.npcId===card.id || Math.abs(p.x-actor.position.x)+Math.abs(p.y-actor.position.y)<=2))
+          waymark(ctx,ox+(p.x+.5)*size,oy+(p.y-.62)*size,card.displayNameKo.split(' ')[0]);
+      }
+      for(const label of objective?.marks??[]) waymark(ctx,ox+(label.x+.5)*size,oy+(label.y-.75)*size,label.text,label.color);
+      ctx.save();ctx.translate(px+size/2,py-size*.8);ctx.fillStyle='#98ffea';ctx.strokeStyle='#163748';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(-7,-7);ctx.lineTo(7,-7);ctx.lineTo(0,1);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+    }
     if (objective?.pinned && objective.target?.mapId === map.mapId) {
       const target = objective.target, x = ox + (target.x + 0.5) * tile * scale;
       const y = oy + target.y * tile * scale - 9 * scale;
-      if (x >= 2 && x <= w - 2 && y >= 2 && y <= h - 2) {
+      if (x < 4 || x > w-4 || y < 4 || y > h-4) {
+        const dx=x-w/2,dy=y-h/2;
+        const r=Math.min((w/2-23)/Math.abs(dx),(h/2-90)/Math.abs(dy));
+        ctx.save();ctx.translate(w/2+dx*r,h/2+dy*r);ctx.rotate(Math.atan2(dy,dx));
+        ctx.fillStyle='#ffdb84';ctx.strokeStyle='#34291a';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-8,-9);ctx.lineTo(-4,0);ctx.lineTo(-8,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+      } else {
         const size = Math.max(5, 4 * scale), pulse = reducedMotion ? 0 : Math.sin(time / 360) * Math.min(2, scale);
         ctx.save(); ctx.translate(x, y - pulse); ctx.rotate(Math.PI / 4);
         ctx.fillStyle = '#ffe4a6'; ctx.strokeStyle = '#39251a'; ctx.lineWidth = Math.max(1, scale * .7);
@@ -423,6 +459,11 @@ export function createRenderer(canvas, assets) {
   }
   return {
     draw,
+    tileAt(x,y){
+      if(!lastCamera)return null;
+      const {offsetX,offsetY,scale}=lastCamera;
+      return {x:Math.floor((x-offsetX)/(tile*scale)),y:Math.floor((y-offsetY)/(tile*scale))};
+    },
     needsAmbientFrames: map => !reducedMotion && (mapHasAtmosphere(map.mapId)
       || map.layers.some(layer => layer.objects?.some(object => object.properties?.some(property =>
         property.name === 'ambientEffect' && property.value === 'samovar-steam')))),

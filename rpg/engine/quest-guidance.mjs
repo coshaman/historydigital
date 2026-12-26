@@ -50,7 +50,7 @@ export function nextGuidedWalkStep(state, map, target) {
   if (!target || target.mapId !== map?.mapId || state.world.currentMapId !== map.mapId)
     return { status: 'UNAVAILABLE', direction: null };
   const path = walkPath(state, map, target, {
-    radius: target.kind === 'npc' ? 2 : 1, targetHostId: target.npcId ?? null,
+    radius: target.kind === 'npc' ? 2 : target.kind==='ground'?0:1, targetHostId: target.npcId ?? null,
   });
   if (!path) return { status: 'BLOCKED', direction: null };
   return path.length ? { status: 'WALKING', direction: path[0].id }

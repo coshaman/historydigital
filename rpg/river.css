@@ -1,0 +1,166 @@
+:root{--night:#121e28;--gold:#f3ce83;--vellum:#fff5de;--rim:#c9aa7266;--glass:linear-gradient(115deg,#162632f7,#101820f0);--sans:"Pretendard","Malgun Gothic",sans-serif;--book:"Noto Serif KR","Batang",serif}
+body{overflow:hidden;background:var(--night)}
+body .game-shell{width:100%;max-width:none;position:relative;display:block;height:100dvh;min-height:0;padding:0;color:var(--vellum);font:14px var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.game-shell [hidden],.game-shell>footer,.game-shell .kicker,.topline>div:first-child,#place,.game-shell .hint,.game-shell #pin-legend,.journal .section-head,.journal #journal-text,.journal .record-line,.journal .journal-tools,.game-shell .v47-story-tabs,#mission-identity,.game-shell:not(.reading) .journal,.game-shell.reading :is(#compass,.touch-pad,#dock),.game-shell #actions.await-line,.game-shell #actions>.offpage,.game-shell #talk:disabled{display:none!important}
+.game-shell .playfield{position:absolute;inset:0;border:none;min-height:0;box-shadow:none}
+.playfield:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#09152266,transparent 22%,transparent 72%,#08142780),radial-gradient(ellipse at center,transparent 60%,#07121d44)}
+.game-shell .topline,.game-shell .location-plate,#compass,#dock,#resume,#notice,.game-shell .touch-pad{position:absolute;z-index:3}
+.game-shell .topline{right:18px;top:16px;border:none;padding:0}
+.game-shell .top-meta,.game-shell #dock,.game-shell .mission-controls,#strip,#satchel header{display:flex;align-items:center;gap:6px;font:14px var(--sans);letter-spacing:0}
+.game-shell .top-meta,.game-shell .location-plate,#compass,#notice,.game-shell #dock,#satchel,.game-shell .lower .journal{background:var(--glass);color:var(--vellum);border:1px solid var(--rim);border-radius:7px;box-shadow:0 5px 18px #06101d45,inset 0 1px #fff1}
+.game-shell .location-plate{top:16px;left:18px;gap:4px;padding:11px 18px 11px 45px}
+.location-plate:before{position:absolute;content:'✥';font:26px Georgia;color:var(--gold);top:12px;left:11px}
+.game-shell .location-plate span{font:600 17px var(--book)}
+.game-shell .location-plate small{font:12px var(--sans);color:#ead2a4;letter-spacing:0}
+.game-shell .top-meta,#dock{padding:5px}
+#calendar-date{padding-left:9px;color:#d5c7ae}
+#clock{font:18px Georgia;color:var(--gold);padding:0 12px 0 2px;border-right:1px solid var(--rim)}
+.game-shell :is(button,.top-meta button,.mission-controls button,.touch-pad button,#actions button),#satchel button{min-width:0;max-width:100%;min-height:36px;padding:8px 12px;border:1px solid var(--rim);border-radius:4px;color:var(--vellum);background:#233541;cursor:pointer;font:500 14px/1.42 var(--sans);letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;box-shadow:none}
+.game-shell :is(.top-meta button,#notes,#journal-open,#strip button){background:transparent;border-color:transparent}
+.game-shell :is(#history-events-open,#use,#mission-walk,#route-continue,#actions .is-quest-target){color:#221c16;background:#edcc8c;border-color:#ffe0a9;font-weight:bold}
+.game-shell button:is(:hover,:focus-visible):not(:disabled),#satchel button:hover,.game-shell #actions button:hover{background:#435662;color:white;outline:1px solid var(--gold);outline-offset:-1px}
+.game-shell button:disabled{cursor:default;opacity:.5}
+#compass{top:90px;left:18px;width:min(335px,35vw);padding:13px 15px;max-height:calc(100dvh - 180px);overflow:auto;scrollbar-width:thin;border-left:3px solid var(--gold)}
+#compass:has(#mission-tracker[hidden]):has(#tutorial-card[hidden]):has(#route-continue[hidden]){display:none}
+#compass.expanded{width:min(470px,94vw)}
+#compass.folded{width:auto;padding:0 4px}
+#compass.folded>:not(#fold){display:none!important}
+#compass #fold{float:right;background:transparent;border:none;min-height:25px;padding:0 4px 0 8px;font-size:16px;color:var(--gold)}
+#compass.folded #fold{min-height:35px;font-size:14px;padding:4px}
+#compass #mission-tracker .mission-top{float:right;display:block}
+#compass #mission-tracker,#compass #tutorial-card{padding:0;margin:0;background:none;border:none;max-height:none;overflow:visible;box-shadow:none}
+#compass:not(.expanded) :is(.mission-secondary,#mission-pin,#mission-action-details,#discussion-quest-board,#mission-queue-discussion){display:none}
+#compass .mission-top{float:right;color:#dfbd82;font:13px Georgia;margin:2px 0 3px 8px}
+#compass #mission-title{color:var(--gold);font:600 16px/1.4 var(--book);margin:0 0 5px}
+#compass p,#tutorial-step{font:14px/1.6 var(--sans);margin:0;color:#f8efde}
+#compass .mission-controls{flex-wrap:wrap;margin:8px 0 0;justify-content:start;background:none;padding:0;position:static}
+#compass .mission-controls button{width:auto}
+.game-shell.episode :is(#clock,#menu,#trails,#roster-open,#history-events-open,#journal-open,#talk,#tutorial-card,#route,#mission-tracker>details,#mission-tracker>.mission-secondary,#mission-queue-discussion,.mission-controls button:not(#mission-walk)){display:none!important}
+.game-shell .lower .journal #actions.history-event-options{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.game-shell .lower .journal #actions.history-event-options>button:nth-child(n){grid-column:auto}
+@media(max-width:760px){.game-shell .lower .journal #actions.history-event-options{grid-template-columns:1fr}}
+.game-shell .lower .journal #actions{background:none;max-height:none;overflow:visible}
+#world{cursor:crosshair;touch-action:manipulation}
+#hover-label{position:absolute;pointer-events:none;padding:6px 12px;background:var(--night);color:var(--gold);border-radius:4px;z-index:3;font-size:14px}
+.game-shell.reading #hover-label{display:none}
+#dock #nearby-job{color:#b1f4df;border-color:#659884}
+.game-shell.episode #nearby-job,.game-shell .is-talking ~ #compass,.game-shell:has(.is-talking) .topline,.game-shell:has(.is-talking) #resume{display:none!important}
+#mission-tracker .mission-top{display:block}
+#quest-journal .journal-daily-heading:has(+ul:empty){display:none}
+#reader-voice{float:left;text-align:center;color:var(--gold);font:16px var(--book);margin:10px 18px 8px 0}
+#reader-voice img{display:block;width:88px;height:100px;object-fit:cover;object-position:top;border:1px solid var(--rim);border-radius:28px 28px 3px 3px;margin-bottom:7px}
+.game-shell .journal #reader-voice:not([hidden])~#line{clear:none;font-size:18px}
+@media(max-width:700px){#reader-voice img{width:60px;height:70px}.game-shell .journal #reader-voice:not([hidden])~#line{font-size:16px}}
+.game-shell .journal #actions{clear:both}
+#compass :is(button,.mission-controls button){padding:6px 9px;min-height:34px;font-size:13px}
+#compass #tutorial-card{display:flex;align-items:center;gap:6px;padding-top:9px;margin-top:10px;border-top:1px solid var(--rim)}
+#tutorial-card #tutorial-step{font-size:13px;color:#cbd5d8}
+#tutorial-card #tutorial-skip{font-size:12px;background:none;border:none;color:#ddbf8c;white-space:nowrap}
+#route-continue{margin-top:6px}
+.game-shell .lower{display:contents!important}
+.game-shell #dock{bottom:max(18px,env(safe-area-inset-bottom));right:18px}
+#use:before,#journal-open:before{content:'E';border:1px solid;border-radius:3px;font:12px Georgia;padding:1px 4px;margin-right:6px}
+#journal-open:before{content:'J'}
+#resume{bottom:20px;left:18px}
+#notice{left:50%;transform:translateX(-50%);top:81px;max-width:min(540px,66vw);padding:10px 15px;pointer-events:none;line-height:1.55}
+#satchel{width:min(370px,93vw);padding:20px}
+#satchel header{justify-content:space-between;font:20px var(--book);margin-bottom:15px}
+#satchel section{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#satchel::backdrop{background:#09162288}
+.game-shell .touch-pad{display:none;left:16px;bottom:16px}
+.game-shell .lower .journal{display:block;position:absolute;bottom:clamp(12px,4vh,40px);width:min(920px,95vw);max-height:calc(100dvh - 105px);height:auto;left:50%;transform:translateX(-50%);padding:18px 26px 22px;z-index:4;overflow:auto;scrollbar-width:thin;border-top:2px solid #d9b271;background:linear-gradient(112deg,#182b39fa,#0f1923fc 80%);box-shadow:0 12px 80px #080c15a8}
+#strip{justify-content:end;position:sticky;top:-18px;z-index:1;background:#14232f}
+#strip #headline{margin:0 auto 0 0;color:var(--gold);font:600 20px/1.4 var(--book)}
+#strip #dismiss{font-size:24px;padding:0 8px}
+#strip #pages{font:14px Georgia;white-space:nowrap;color:var(--gold)}
+#strip #forward-page{border-color:var(--rim);color:var(--gold);white-space:nowrap}
+.game-shell .journal #line{font:17px/1.68 var(--book);color:#fff6e5;padding:9px 0 14px;margin:0;white-space:pre-line}
+.game-shell .journal #line:empty{display:none}
+.game-shell #actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;max-height:none;overflow:visible;padding:0;margin:0;gap:7px}
+.game-shell #actions>button{display:block;text-align:left;min-height:44px;width:100%;height:auto;padding:10px 14px;font-size:15px;background:#233743}
+.game-shell #actions>button>span{font:inherit;color:inherit}
+.game-shell #actions>button small{color:#d5d8ce;font:13px/1.45 var(--sans);display:block;margin-top:3px}
+.game-shell #actions> :is(:only-child,form,div,section),.game-shell #actions>button:last-child:nth-child(odd){grid-column:1/-1}
+.game-shell #actions.history-event-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game-shell #actions.history-event-options>button{grid-column:auto;border-top:2px solid #c6a264;min-height:95px}
+.game-shell #actions.history-event-options>button>span{font:600 17px var(--book);color:var(--gold)}
+.game-shell #actions>.roster-card{display:flex;align-items:center;gap:12px}
+.game-shell #actions>.roster-card img{width:50px;height:66px;object-fit:cover;border-radius:3px}
+.game-shell #actions>.roster-card small:not(.roster-card-place,.roster-card-quest-target){display:none}
+.game-shell #actions>.roster-card .roster-card-copy{display:block}
+.game-shell #actions>.roster-card .roster-card-copy strong{display:block;font-size:16px;color:inherit}
+.game-shell #actions>.roster-card.is-quest-target *{color:#34260f}
+.game-shell .journal #dialogue-speaker{float:left;margin:0 22px 12px 0;display:block;text-align:center;width:128px}
+#dialogue-speaker #dialogue-portrait{display:block;width:100%;height:154px;object-fit:cover;border-radius:60px 60px 5px 5px;border:1px solid var(--gold);margin-bottom:8px}
+#dialogue-speaker-name{font:16px var(--book);color:var(--gold)}
+.game-shell .is-talking #headline{visibility:hidden}
+.game-shell .is-talking #line{font-size:19px}
+.game-shell .is-talking #dialogue-history{font:13px var(--sans);margin:0 0 9px;color:#e5be7b}
+.game-shell .dialogue-input{position:static;display:flex;max-width:none;margin:0;gap:6px;background:none}
+.game-shell .dialogue-input input{flex:1;min-width:0;background:#0b161e;border:1px solid var(--rim);border-radius:4px;font:15px var(--sans)}
+.game-shell .dialogue-char-count{display:none}
+.game-shell #actions:is(.type-setter-active,.timeline-puzzle-active){display:flex;flex-wrap:wrap}
+@media(pointer:coarse),(max-width:700px){
+ .game-shell .touch-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);width:auto;gap:3px}
+ .game-shell .touch-pad button{background:#0a1721df;grid-row:auto;font-size:18px;padding:0}
+ #resume{bottom:118px}
+ #use:before,#journal-open:before{display:none}
+}
+@media(max-width:760px),(max-height:525px){
+ .game-shell .topline{top:7px;right:7px}
+ .game-shell .location-plate{top:7px;left:7px;padding:7px;max-width:33vw}
+ .game-shell .location-plate span{font-size:13px}
+ .location-plate:before,#calendar-date,.game-shell #clock,.game-shell .location-plate small{display:none}
+ .game-shell .top-meta{gap:1px;padding:3px;flex-wrap:nowrap}
+ .game-shell .top-meta button{padding:4px 6px;min-height:32px;white-space:nowrap;font-size:12px}
+ #compass{left:7px;top:56px;width:min(310px,92vw);padding:8px 10px;max-height:42dvh}
+ #compass.expanded{max-height:calc(100dvh - 135px);z-index:5}
+ #compass #mission-title{font-size:14px}
+ #compass p{font-size:13px}
+ .game-shell #dock{right:7px;bottom:14px;max-width:54vw;flex-wrap:wrap;justify-content:end;gap:3px}
+ #dock button{padding:7px;font-size:13px}
+ #notice{top:auto;bottom:26%;font-size:12px;width:85vw;max-width:85vw;z-index:6}
+ .game-shell .lower .journal{padding:12px;bottom:9px;max-height:calc(100dvh - 69px);width:calc(100vw - 14px)}
+ .game-shell .journal #dialogue-speaker{width:auto;display:flex;align-items:center;gap:8px;margin:0 5px 6px 0}
+ #dialogue-speaker #dialogue-portrait{width:42px;height:50px;border-radius:4px;margin:0}
+ #dialogue-speaker-name{font-size:14px}
+ .game-shell .journal #line{font-size:16px;line-height:1.55;clear:both}
+ #strip{top:-12px}
+ #strip #headline{font-size:16px}
+ .game-shell .is-talking #headline{display:none}
+ .game-shell #actions,.game-shell #actions.history-event-options{grid-template-columns:1fr}
+ .game-shell #actions>button,.game-shell #actions.history-event-options>button{min-height:42px;padding:8px 10px;font-size:14px}
+}
+@media(max-height:520px){#compass:not(.expanded) #tutorial-card{display:none}.game-shell #actions{grid-template-columns:1fr 1fr}}
+#quest-journal[open]{display:flex;flex-direction:column;height:min(86dvh,740px);max-height:96dvh;overflow:hidden}
+#quest-journal .journal-tab-panel{min-height:0;overflow:auto;flex:1;scrollbar-width:thin}
+#quest-journal .journal-tabs{display:grid;grid-template-columns:repeat(6,1fr);flex:none;gap:4px}
+#quest-journal .journal-tabs button{font:14px var(--sans);padding:5px;white-space:normal;word-break:keep-all}
+#quest-journal .journal-tabs button[aria-selected="true"],#quest-journal header button,#source-reader button[aria-pressed="true"],#source-reader-complete{background:var(--night);color:var(--vellum)}
+.paper-pages:not([hidden]){display:flex;justify-content:center;align-items:center;gap:10px;flex:none}
+#source-reader .paper-pages button,#quest-journal .paper-pages button{font:14px var(--sans);width:auto;min-height:34px;padding:6px 14px}
+.paper-pages button:disabled{opacity:.5}
+.paper-pages span{font:14px Georgia;color:#594431;min-width:34px;text-align:center}
+#source-reader .source-reader-actions{gap:8px;flex-flow:row wrap;justify-content:space-between;align-items:center}
+#source-reader-status{display:none}
+#source-reader-complete:not([hidden])+button{display:none}
+#source-reader .source-reader-actions:has(#source-reader-complete[hidden]){justify-content:center}
+#source-reader .source-reader-actions:not(:has(#source-reader-complete:not([hidden]),.paper-pages:not([hidden]))){padding:0}
+#quest-journal,#source-reader{border:1px solid #ab915f;box-shadow:0 0 0 4px #1f2c32,0 14px 64px #061420a8}
+#quest-journal button,#source-reader button{border-radius:4px}
+#source-reader .source-reader-scroll{scrollbar-width:thin}
+@media(max-width:760px){
+ #quest-journal .journal-tabs{grid-template-columns:repeat(3,1fr);padding:8px 0}
+ #quest-journal .journal-tabs button{min-height:34px}
+ #quest-journal[open]{height:94dvh}
+ #source-reader .source-reader-actions{padding:6px 10px;justify-content:center}
+ #source-reader .source-reader-actions button{min-height:34px;padding:6px}
+ #source-reader .source-reader-head h2{font-size:19px;word-break:keep-all}
+ #source-reader .source-reader-head p,#source-reader .source-reader-head #source-reader-title-ru{font-size:14px;line-height:1.5}
+ #source-reader .source-reader-tools{margin:7px 0;gap:3px}
+ #source-reader .source-reader-tools button{font-size:13px;padding:5px;min-height:34px}
+ #source-reader .source-reader-tools>span{display:none}
+ #source-reader .source-reader-head{padding-bottom:6px}
+ .game-shell.episode #dock{max-width:58vw}
+}
+@media(max-height:490px){#quest-journal[open]{padding:8px}#quest-journal header{padding-bottom:4px}#quest-journal .journal-tabs button{font-size:12px;min-height:28px}}
